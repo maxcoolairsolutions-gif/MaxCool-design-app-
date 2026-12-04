@@ -1,0 +1,3090 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Maxcool Design App</title>
+<meta name="application-name" content="Maxcool Design App" />
+<meta name="apple-mobile-web-app-title" content="Maxcool Design App" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#0b1120" />
+<link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ctext x='256' y='295' font-family='Arial,sans-serif' font-weight='800' font-size='205' fill='%23ffffff' text-anchor='middle'%3EMC%3C/text%3E%3Ctext x='256' y='405' font-family='Arial,sans-serif' font-weight='700' font-size='64' fill='%23e0f2fe' text-anchor='middle'%3EMAXCOOL%3C/text%3E%3C/svg%3E" />
+<link id="appTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ctext x='256' y='295' font-family='Arial,sans-serif' font-weight='800' font-size='205' fill='%23ffffff' text-anchor='middle'%3EMC%3C/text%3E%3Ctext x='256' y='405' font-family='Arial,sans-serif' font-weight='700' font-size='64' fill='%23e0f2fe' text-anchor='middle'%3EMAXCOOL%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg-app: #0b1120;
+    --bg-panel: #111827;
+    --bg-card: #1e293b;
+    --bg-hover: #334155;
+    --border: #263248;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #0ea5e9;
+    --accent-hover: #38bdf8;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --radius: 10px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-app);
+    color: var(--text-main);
+    overscroll-behavior: none;
+    user-select: none;
+  }
+  button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+    outline: none;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    transition: background 0.15s, transform 0.1s, opacity 0.15s;
+  }
+  button:active { transform: scale(0.96); }
+  button:disabled { opacity: 0.35; pointer-events: none; }
+
+  /* Layout */
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100vw;
+  }
+
+  /* Top Header */
+  .topbar {
+    height: 50px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    gap: 8px;
+    flex-shrink: 0;
+    z-index: 30;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #0284c7, #06b6d4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 800;
+    font-size: 13px;
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  .brand-text h1 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+  .brand-text span {
+    font-size: 10px;
+    color: var(--text-muted);
+    display: block;
+    white-space: nowrap;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .top-actions::-webkit-scrollbar { display: none; }
+
+  .icon-btn {
+    height: 34px;
+    min-width: 34px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .icon-btn:hover { background: var(--bg-hover); }
+  .icon-btn.active {
+    background: rgba(14, 165, 233, 0.2);
+    border-color: var(--accent);
+    color: var(--accent-hover);
+  }
+  .icon-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .icon-btn.success {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: rgba(16, 185, 129, 0.55);
+    color: #34d399;
+  }
+  .icon-btn.danger {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+  }
+
+  /* VRF Live Status Strip */
+  .vrf-strip {
+    height: 28px;
+    background: #0f172a;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+    gap: 10px;
+    flex-shrink: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .vrf-strip::-webkit-scrollbar { display: none; }
+  .vrf-metrics {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+  }
+  .metric b { color: var(--text-main); font-weight: 700; }
+  .badge {
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .badge-ok { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+  .badge-warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .badge-err { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+  /* Workspace */
+  .workspace {
+    flex: 1;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Desktop Left Sidebar */
+  .sidebar {
+    width: 280px;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border);
+    display: none;
+    flex-direction: column;
+    flex-shrink: 0;
+    z-index: 20;
+  }
+  @media (min-width: 900px) {
+    .sidebar { display: flex; }
+    .mobile-nav { display: none !important; }
+  }
+  .sidebar-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: #0f172a;
+  }
+  .sidebar-tab {
+    flex: 1;
+    padding: 10px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+  }
+  .sidebar-tab.active {
+    color: var(--accent-hover);
+    border-bottom-color: var(--accent);
+    background: rgba(14, 165, 233, 0.08);
+  }
+  .sidebar-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+  }
+
+  /* Canvas Stage */
+  .stage {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #0d1b2a;
+  }
+  canvas#cadCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  /* Floating Canvas Controls */
+  .float-tl {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(17, 24, 39, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    z-index: 15;
+    box-shadow: var(--shadow);
+  }
+  .zoom-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-main);
+  }
+  .zoom-btn:hover { background: var(--bg-hover); }
+  .zoom-val {
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 42px;
+    text-align: center;
+  }
+
+  .float-tr {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    z-index: 15;
+  }
+  .pill-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(17, 24, 39, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 5px 9px;
+    font-size: 11px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Active Route Banner */
+  .route-banner {
+    position: absolute;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(14, 165, 233, 0.96);
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 14px;
+    display: none;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    z-index: 25;
+    max-width: 94%;
+  }
+  .route-banner.show { display: flex; }
+  .route-banner select {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 7px;
+    padding: 4px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    max-width: 195px;
+  }
+  .route-banner button {
+    background: rgba(0,0,0,0.28);
+    color: #fff;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .route-banner button.finish { background: #0f172a; }
+
+  /* Floating Selection Inspector */
+  .inspector {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(96%, 660px);
+    background: rgba(17, 24, 39, 0.96);
+    backdrop-filter: blur(10px);
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 9px 10px;
+    box-shadow: var(--shadow);
+    z-index: 22;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .inspector.show { display: flex; }
+  .insp-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .insp-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .insp-tag {
+    background: rgba(14, 165, 233, 0.2);
+    color: var(--accent-hover);
+    border: 1px solid rgba(14, 165, 233, 0.4);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-family: monospace;
+  }
+  .quick-size-select {
+    background: #0f172a;
+    color: #38bdf8;
+    border: 1px solid #0ea5e9;
+    border-radius: 7px;
+    padding: 4px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    max-width: 195px;
+  }
+  .btn-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .mini-btn {
+    padding: 5px 7px;
+    border-radius: 7px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+  .mini-btn:hover { background: var(--bg-hover); }
+  .mini-btn.active { border-color: var(--accent); color: var(--accent-hover); background: rgba(14,165,233,0.18); }
+  .mini-btn.danger { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+
+  .insp-grid {
+    display: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    max-height: 34vh;
+    overflow-y: auto;
+  }
+  .insp-grid.open { display: grid; }
+  @media (min-width: 600px) {
+    .insp-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .field.span-2 { grid-column: span 2; }
+  .field.span-full { grid-column: 1 / -1; }
+  .field label {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .field input, .field select {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 8px;
+    font-size: 12px;
+    color: var(--text-main);
+    width: 100%;
+  }
+  .field input:focus, .field select:focus { border-color: var(--accent); }
+
+  /* Mobile Bottom Navigation */
+  .mobile-nav {
+    height: 54px;
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-shrink: 0;
+    z-index: 30;
+  }
+  .nav-item {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .nav-item.active { color: var(--accent-hover); }
+  .nav-item svg { width: 19px; height: 19px; }
+
+  /* Mobile Slide-up Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 40;
+    display: none;
+  }
+  .drawer-backdrop.show { display: block; }
+  .drawer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 75dvh;
+    background: var(--bg-panel);
+    border-top: 1px solid #334155;
+    border-radius: 18px 18px 0 0;
+    z-index: 45;
+    transform: translateY(105%);
+    transition: transform 0.22s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+  }
+  .drawer.show { transform: translateY(0); }
+  .drawer-head {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .drawer-head h3 { font-size: 14px; font-weight: 700; }
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+
+  /* Symbol & Route Cards */
+  .cat-title {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--text-muted);
+    margin: 10px 0 6px;
+  }
+  .cat-title:first-child { margin-top: 0; }
+  .sym-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+  .sym-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+  }
+  .sym-card:hover { border-color: var(--accent); background: #243247; }
+  .sym-card span { font-size: 11px; font-weight: 600; line-height: 1.2; color: var(--text-main); }
+  .sym-card small { font-size: 9px; color: var(--text-muted); }
+
+  .route-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+    width: 100%;
+    text-align: left;
+  }
+  .route-card:hover { border-color: var(--accent); }
+  .route-swatch {
+    width: 28px;
+    height: 6px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* Layer List */
+  .layer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .layer-left { display: flex; align-items: center; gap: 8px; }
+  .layer-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* Modals */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-bg.show { display: flex; }
+  .modal {
+    background: var(--bg-panel);
+    border: 1px solid #334155;
+    border-radius: 16px;
+    width: min(100%, 560px);
+    max-height: 86dvh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-head h2 { font-size: 15px; font-weight: 700; }
+  .modal-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modal-foot {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .step-box {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .step-box b { color: #38bdf8; }
+
+  /* Tables for BOQ */
+  table.boq-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  table.boq-table th, table.boq-table td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    text-align: left;
+  }
+  table.boq-table th {
+    background: #0f172a;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    top: 86px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    border: 1px solid var(--accent);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    z-index: 80;
+    box-shadow: var(--shadow);
+    display: none;
+    white-space: nowrap;
+  }
+  .toast.show { display: block; }
+
+  .hidden { display: none !important; }
+
+  /* Print Stylesheet */
+  @media print {
+    .topbar, .vrf-strip, .sidebar, .mobile-nav, .float-tl, .float-tr, .inspector, .route-banner, .drawer, .modal-bg, .toast {
+      display: none !important;
+    }
+    .app-shell, .workspace, .stage {
+      height: 100vh !important;
+      width: 100vw !important;
+      background: #fff !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">MC</div>
+      <div class="brand-text">
+        <h1>Maxcool Design App</h1>
+        <span id="hdrDrawingNo">MEP-VRF-101 · R0</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btnUndo" class="icon-btn" title="Undo">↶</button>
+      <button id="btnRedo" class="icon-btn" title="Redo">↷</button>
+      <button id="btnSnap" class="icon-btn active" title="Snap to Grid">Snap: <span id="snapTxt">0.5m</span></button>
+      <button id="btnOrtho" class="icon-btn active" title="Ortho Lock 90°/45°">Ortho</button>
+      <button id="btnTheme" class="icon-btn" title="Toggle Dark Blueprint / Light Paper">Theme</button>
+      <button id="btnTags" class="icon-btn active" title="Show/Hide Tags & Specs">Tags</button>
+      <button id="btnVrfCalc" class="icon-btn" title="VRF System Analyzer">VRF %</button>
+      <button id="btnBoq" class="icon-btn" title="BOQ & Equipment Schedule">BOQ</button>
+      <button id="btnInstallApp" class="icon-btn success" title="Add to Home Screen / Download App">📲 App</button>
+      <button id="btnExportModal" class="icon-btn primary" title="Export Sheet / Project">Export</button>
+    </div>
+  </header>
+
+  <!-- LIVE VRF ANALYZER STRIP -->
+  <div class="vrf-strip">
+    <div class="vrf-metrics">
+      <span class="metric">ODU: <b id="statOdu">0 HP</b></span>
+      <span class="metric">IDU: <b id="statIdu">0 HP (0 TR)</b></span>
+      <span class="metric">Diversity: <span id="statDivBadge" class="badge badge-ok">0%</span></span>
+      <span class="metric">Airflow: <b id="statCfm">0 CFM</b></span>
+      <span class="metric">Refnets: <b id="statRef">0</b></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button id="btnUnits" class="mini-btn" style="padding:2px 7px;font-size:10px;">Metric (m)</button>
+      <button id="btnSample" class="mini-btn" style="padding:2px 7px;font-size:10px;border-color:#0ea5e9;color:#38bdf8;">Sample VRF</button>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-tabs">
+        <button class="sidebar-tab active" data-stab="symbols">Symbols</button>
+        <button class="sidebar-tab" data-stab="route">Route</button>
+        <button class="sidebar-tab" data-stab="layers">Layers</button>
+        <button class="sidebar-tab" data-stab="plan">Plan/Scale</button>
+      </div>
+      <div id="sidebarBody" class="sidebar-body"></div>
+    </aside>
+
+    <!-- CANVAS STAGE -->
+    <main id="stage" class="stage">
+      <canvas id="cadCanvas"></canvas>
+
+      <!-- Top-Left Zoom Controls -->
+      <div class="float-tl">
+        <button id="btnZoomOut" class="zoom-btn">−</button>
+        <span id="zoomVal" class="zoom-val">100%</span>
+        <button id="btnZoomIn" class="zoom-btn">+</button>
+        <button id="btnFit" class="mini-btn" style="padding:4px 7px;font-size:10px;">Fit</button>
+      </div>
+
+      <!-- Top-Right Floor Plan Quick Bar -->
+      <div class="float-tr">
+        <div id="fpQuickBar" class="pill-bar hidden">
+          <span style="color:#fbbf24;font-weight:700;">Plan</span>
+          <input id="fpOpacityRange" type="range" min="10" max="100" value="45" style="width:70px;accent-color:#fbbf24;" />
+          <button id="btnFpCalibQuick" class="mini-btn" style="padding:2px 6px;font-size:10px;">Calibrate</button>
+        </div>
+      </div>
+
+      <!-- Active Route / Calibrate Banner (with Size Dropdown!) -->
+      <div id="routeBanner" class="route-banner">
+        <span id="routeBannerTxt">Tap points to draw route</span>
+        <select id="routeSizeSelect" class="hidden" title="Select Pipe / Duct Size"></select>
+        <button id="btnRouteUndo">Undo Pt</button>
+        <button id="btnRouteFinish" class="finish">Finish</button>
+        <button id="btnRouteCancel">✕</button>
+      </div>
+
+      <!-- Floating Contextual Inspector -->
+      <div id="inspector" class="inspector">
+        <div class="insp-row">
+          <div class="insp-title">
+            <span id="inspTag" class="insp-tag">IDU-01</span>
+            <span id="inspName">4-Way Cassette</span>
+            <span id="inspAngle" style="color:#38bdf8;font-family:monospace;font-size:11px;">0°</span>
+          </div>
+          <!-- Quick Pipe/Duct Size Dropdown when a route is selected -->
+          <select id="inspQuickSize" class="quick-size-select hidden" title="Quick Change Pipe/Duct Size"></select>
+          <div class="btn-group" id="inspRotGroup">
+            <button class="mini-btn rot-step" data-d="-90">-90°</button>
+            <button class="mini-btn rot-step" data-d="-45">-45°</button>
+            <button class="mini-btn rot-step" data-d="-15">-15°</button>
+            <button class="mini-btn rot-step" data-d="15">+15°</button>
+            <button class="mini-btn rot-step" data-d="45">+45°</button>
+            <button class="mini-btn rot-step" data-d="90">+90°</button>
+          </div>
+          <div class="btn-group">
+            <button id="btnFlipH" class="mini-btn" title="Flip Horizontal">⇄</button>
+            <button id="btnFlipV" class="mini-btn" title="Flip Vertical">⇅</button>
+            <button id="btnLockEl" class="mini-btn" title="Lock/Unlock">🔓</button>
+            <button id="btnDupEl" class="mini-btn" title="Duplicate">⧉</button>
+            <button id="btnPropsToggle" class="mini-btn active" title="Edit Engineering Properties">Props</button>
+            <button id="btnDelEl" class="mini-btn danger" title="Delete">✕</button>
+          </div>
+        </div>
+        <div id="inspGrid" class="insp-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-nav">
+    <button class="nav-item" data-mtab="symbols">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Symbols</span>
+    </button>
+    <button class="nav-item" data-mtab="route">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19L19 4M4 19h5m-5 0v-5M19 4h-5m5 0v5"/></svg>
+      <span>Route</span>
+    </button>
+    <button class="nav-item" data-mtab="layers">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      <span>Layers</span>
+    </button>
+    <button class="nav-item" data-mtab="plan">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      <span>Plan</span>
+    </button>
+    <button class="nav-item" data-mtab="boq">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      <span>BOQ</span>
+    </button>
+  </nav>
+</div>
+
+<!-- MOBILE SLIDE-UP DRAWER -->
+<div id="drawerBackdrop" class="drawer-backdrop"></div>
+<div id="mobileDrawer" class="drawer">
+  <div class="drawer-head">
+    <h3 id="drawerTitle">Symbols</h3>
+    <button id="btnCloseDrawer" class="mini-btn">Close</button>
+  </div>
+  <div id="drawerBody" class="drawer-body"></div>
+</div>
+
+<!-- MODALS -->
+<!-- Install / Add to Home Screen Modal -->
+<div id="modalInstall" class="modal-bg">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>📲 Maxcool Design App — Home Screen Setup</h2>
+      <button class="mini-btn close-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:center;gap:12px;background:#0f172a;border:1px solid var(--border);border-radius:12px;padding:10px 12px;">
+        <div class="brand-icon" style="width:44px;height:44px;font-size:17px;border-radius:12px;">MC</div>
+        <div>
+          <div style="font-size:14px;font-weight:700;">Maxcool Design App</div>
+          <div style="font-size:11px;color:var(--text-muted);">Standalone Mobile App · VRF &amp; MEP 2D CAD</div>
+        </div>
+      </div>
+
+      <button id="btnNativePwaInstall" class="icon-btn primary hidden" style="height:40px;width:100%;font-size:12px;">
+        ⚡ Direct Install to Home Screen
+      </button>
+
+      <div class="step-box">
+        <b>Step 1 — App File Download Karein:</b><br/>
+        Neeche wale button se <b>maxcool-design-app.zip</b> (hosting ke liye ready) ya <b>index.html</b> save karein.
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button id="btnDownloadZip" class="icon-btn primary" style="height:38px;">📦 Download ZIP (Best)</button>
+        <button id="btnDownloadHtml" class="icon-btn" style="height:38px;">📄 Download index.html</button>
+      </div>
+
+      <div class="step-box">
+        <b>Step 2 — Free Link Banayein (1 Minute):</b><br/>
+        • Chrome me <b>tiiny.host</b> ya <b>app.netlify.com/drop</b> kholein.<br/>
+        • Downloaded <b>maxcool-design-app.zip</b> upload karein — aapko apna personal app link mil jayega.
+      </div>
+
+      <div class="step-box">
+        <b>Step 3 — Home Screen par Add Karein:</b><br/>
+        • <b>Android (Chrome):</b> Link kholein → upar right <b>⋮</b> (3 dots) → <b>Add to Home screen</b> → naam <b>Maxcool Design App</b> → <b>Add</b>.<br/>
+        • <b>iPhone (Safari):</b> Link kholein → neeche <b>Share (↑)</b> → <b>Add to Home Screen</b> → <b>Add</b>.
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="icon-btn primary close-modal">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- VRF Analyzer Modal -->
+<div id="modalVrf" class="modal-bg">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>VRF System Analyzer &amp; Diversity Ratio</h2>
+      <button class="mini-btn close-modal">✕</button>
+    </div>
+    <div id="vrfModalBody" class="modal-body"></div>
+    <div class="modal-foot">
+      <button class="icon-btn primary close-modal">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOQ Modal -->
+<div id="modalBoq" class="modal-bg">
+  <div class="modal" style="width:min(100%, 680px);">
+    <div class="modal-head">
+      <h2>Auto BOQ &amp; Equipment Schedule</h2>
+      <button class="mini-btn close-modal">✕</button>
+    </div>
+    <div id="boqModalBody" class="modal-body"></div>
+    <div class="modal-foot">
+      <button id="btnExportCsv" class="icon-btn primary">Export CSV</button>
+      <button class="icon-btn close-modal">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Export / Project / Title Block Modal -->
+<div id="modalExport" class="modal-bg">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Project Info, Title Block &amp; Export</h2>
+      <button class="mini-btn close-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="field span-2"><label>Project Title</label><input id="tbProject" type="text" /></div>
+        <div class="field"><label>Client Name</label><input id="tbClient" type="text" /></div>
+        <div class="field"><label>Floor / Area</label><input id="tbFloor" type="text" /></div>
+        <div class="field"><label>Drawing No.</label><input id="tbDwgNo" type="text" /></div>
+        <div class="field"><label>Revision</label><input id="tbRev" type="text" /></div>
+        <div class="field"><label>Drawn By</label><input id="tbDrawn" type="text" /></div>
+        <div class="field"><label>Checked By</label><input id="tbChecked" type="text" /></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;padding:8px;background:#0f172a;border-radius:8px;font-size:11px;">
+        <label><input id="expBorder" type="checkbox" checked /> Title Block &amp; Border</label>
+        <label><input id="expLegend" type="checkbox" checked /> Symbol Legend &amp; VRF Summary</label>
+        <label><input id="expGrid" type="checkbox" checked /> Grid</label>
+        <label><input id="expLight" type="checkbox" checked /> Print-Friendly Light Sheet</label>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button id="btnExportPng" class="icon-btn primary" style="height:38px;">Export High-Res PNG Sheet</button>
+        <button id="btnPrintPdf" class="icon-btn" style="height:38px;">Print / Save PDF</button>
+        <button id="btnSaveJson" class="icon-btn" style="height:38px;">Save Project (.json)</button>
+        <button id="btnLoadJson" class="icon-btn" style="height:38px;">Load Project (.json)</button>
+      </div>
+      <button id="btnClearAllAsk" class="icon-btn danger" style="height:36px;width:100%;">Clear Entire Drawing</button>
+    </div>
+    <div class="modal-foot">
+      <button class="icon-btn close-modal">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Calibrate Scale Input Modal -->
+<div id="modalCalib" class="modal-bg">
+  <div class="modal" style="width:min(100%, 380px);">
+    <div class="modal-head">
+      <h2>2-Point Scale Calibration</h2>
+      <button class="mini-btn close-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12px;color:var(--text-muted);">Measured pixel distance: <b id="calibPxTxt">0 px</b>. Enter the real-world length between the two points:</p>
+      <div class="field">
+        <label id="calibUnitLbl">Real Length (meters)</label>
+        <input id="calibRealInput" type="number" step="0.1" value="5.0" />
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="icon-btn close-modal">Cancel</button>
+      <button id="btnApplyCalib" class="icon-btn primary">Apply Scale</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Clear Modal -->
+<div id="modalClear" class="modal-bg">
+  <div class="modal" style="width:min(100%, 360px);">
+    <div class="modal-head">
+      <h2>Clear Entire Drawing?</h2>
+      <button class="mini-btn close-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12px;color:var(--text-muted);">All elements and routes will be removed. You can still Undo immediately after.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="icon-btn close-modal">Cancel</button>
+      <button id="btnConfirmClear" class="icon-btn danger">Clear All</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden File Inputs -->
+<input id="fileFloorPlan" type="file" accept="image/*" class="hidden" />
+<input id="fileJson" type="file" accept=".json,application/json" class="hidden" />
+<div id="toast" class="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // 0. DYNAMIC PWA MANIFEST FOR "MAXCOOL DESIGN APP"
+  // =========================================================================
+  let deferredInstallPrompt = null;
+  (function initPwaManifest() {
+    try {
+      const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ctext x='256' y='295' font-family='Arial,sans-serif' font-weight='800' font-size='205' fill='%23ffffff' text-anchor='middle'%3EMC%3C/text%3E%3Ctext x='256' y='405' font-family='Arial,sans-serif' font-weight='700' font-size='64' fill='%23e0f2fe' text-anchor='middle'%3EMAXCOOL%3C/text%3E%3C/svg%3E";
+      const manifest = {
+        name: 'Maxcool Design App',
+        short_name: 'Maxcool Design',
+        description: '2D HVAC, VRF & MEP CAD Plan Creator',
+        start_url: './',
+        display: 'standalone',
+        orientation: 'any',
+        background_color: '#0b1120',
+        theme_color: '#0b1120',
+        icons: [
+          { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const link = document.createElement('link');
+      link.id = 'dynamicManifestLink';
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    } catch (e) {}
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('btnNativePwaInstall');
+      if (btn) btn.classList.remove('hidden');
+    });
+  })();
+
+  // =========================================================================
+  // 1. LAYERS, SYMBOLS, ROUTE DEFINITIONS & STANDARD SIZE PRESETS
+  // =========================================================================
+  const DEFAULT_LAYERS = [
+    { id: 'floorplan', name: 'Floor Plan', color: '#94a3b8', visible: true, locked: false },
+    { id: 'arch', name: 'Architecture', color: '#cbd5e1', visible: true, locked: false },
+    { id: 'vrf', name: 'VRF Equipment', color: '#0ea5e9', visible: true, locked: false },
+    { id: 'refpipe', name: 'Refrigerant Piping', color: '#f97316', visible: true, locked: false },
+    { id: 'duct', name: 'Ductwork', color: '#38bdf8', visible: true, locked: false },
+    { id: 'drain', name: 'Drain & Plumbing', color: '#06b6d4', visible: true, locked: false },
+    { id: 'elec', name: 'Electrical & Controls', color: '#a855f7', visible: true, locked: false },
+    { id: 'fire', name: 'Fire / Safety', color: '#ef4444', visible: true, locked: false },
+    { id: 'annot', name: 'Annotations & Dims', color: '#facc15', visible: true, locked: false }
+  ];
+
+  const STANDARD_ROUTE_SIZES = {
+    ref_2pipe: [
+      'Ø6.4 / Ø12.7 mm (1/4" & 1/2")',
+      'Ø6.4 / Ø15.9 mm (1/4" & 5/8")',
+      'Ø9.5 / Ø15.9 mm (3/8" & 5/8")',
+      'Ø9.5 / Ø19.1 mm (3/8" & 3/4")',
+      'Ø9.5 / Ø22.2 mm (3/8" & 7/8")',
+      'Ø12.7 / Ø22.2 mm (1/2" & 7/8")',
+      'Ø12.7 / Ø25.4 mm (1/2" & 1")',
+      'Ø12.7 / Ø28.6 mm (1/2" & 1-1/8")',
+      'Ø15.9 / Ø28.6 mm (5/8" & 1-1/8")',
+      'Ø15.9 / Ø34.9 mm (5/8" & 1-3/8")',
+      'Ø19.1 / Ø34.9 mm (3/4" & 1-3/8")',
+      'Ø19.1 / Ø41.3 mm (3/4" & 1-5/8")'
+    ],
+    ref_3pipe: [
+      'Ø6.4 / 12.7 / 15.9 mm',
+      'Ø9.5 / 15.9 / 19.1 mm',
+      'Ø9.5 / 19.1 / 22.2 mm',
+      'Ø12.7 / 22.2 / 28.6 mm',
+      'Ø15.9 / 28.6 / 34.9 mm',
+      'Ø19.1 / 34.9 / 41.3 mm'
+    ],
+    condensate: [
+      'Ø20mm UPVC',
+      'Ø25mm UPVC',
+      'Ø32mm UPVC',
+      'Ø40mm UPVC',
+      'Ø50mm UPVC',
+      'Ø25mm CPVC',
+      'Ø32mm CPVC'
+    ],
+    vrf_comm: [
+      '2C×0.75mm² Shld',
+      '2C×1.25mm² Shld',
+      '2C×1.5mm² Shld',
+      '3C×2.5mm² Power',
+      '4C×4.0mm² Power',
+      '4C×6.0mm² Power'
+    ],
+    duct_sa: [
+      '200×150 mm', '250×200 mm', '300×200 mm', '350×250 mm', '400×250 mm',
+      '450×300 mm', '500×300 mm', '600×300 mm', '600×400 mm', '750×400 mm',
+      'Ø150mm Round', 'Ø200mm Round', 'Ø250mm Round', 'Ø300mm Round'
+    ],
+    duct_ra: [
+      '250×200 mm', '300×200 mm', '350×250 mm', '400×250 mm', '450×300 mm',
+      '500×300 mm', '600×300 mm', '600×400 mm', '750×400 mm'
+    ],
+    duct_fa: [
+      '150×150 mm', '200×150 mm', '250×200 mm', '300×200 mm', '350×250 mm',
+      '400×250 mm', 'Ø150mm Round', 'Ø200mm Round', 'Ø250mm Round'
+    ],
+    duct_ea: [
+      '150×150 mm', '200×150 mm', '250×200 mm', '300×200 mm', '350×250 mm',
+      '400×250 mm', 'Ø150mm Round', 'Ø200mm Round', 'Ø250mm Round'
+    ]
+  };
+
+  const SYMBOL_CATEGORIES = [
+    {
+      cat: 'VRF Equipment',
+      items: [
+        { type: 'vrf_odu_master', name: 'VRF ODU Master', prefix: 'ODU', layer: 'vrf', w: 96, h: 64, color: '#0284c7', hp: 16, tr: 12.8, cfm: 0, spec: '16 HP / 45 kW', elev: 'Roof' },
+        { type: 'vrf_odu_slave', name: 'VRF ODU Modular', prefix: 'ODU', layer: 'vrf', w: 80, h: 64, color: '#0369a1', hp: 12, tr: 9.6, cfm: 0, spec: '12 HP Slave', elev: 'Roof' },
+        { type: 'vrf_cassette4', name: '4-Way Cassette', prefix: 'IDU', layer: 'vrf', w: 68, h: 68, color: '#0ea5e9', hp: 3, tr: 2.4, cfm: 950, spec: '3.0 HP / 2.4 TR', elev: '2.8m' },
+        { type: 'vrf_cassette1', name: '1/2-Way Cassette', prefix: 'IDU', layer: 'vrf', w: 76, h: 42, color: '#0ea5e9', hp: 2, tr: 1.6, cfm: 650, spec: '2.0 HP / 1.6 TR', elev: '2.8m' },
+        { type: 'vrf_ducted', name: 'Concealed Ducted', prefix: 'IDU', layer: 'vrf', w: 92, h: 52, color: '#0284c7', hp: 4, tr: 3.2, cfm: 1300, spec: '4.0 HP Mid-Static', elev: '3.0m' },
+        { type: 'vrf_wall', name: 'Wall-Mounted IDU', prefix: 'IDU', layer: 'vrf', w: 72, h: 24, color: '#38bdf8', hp: 1.5, tr: 1.2, cfm: 480, spec: '1.5 HP / 1.2 TR', elev: '2.4m' },
+        { type: 'vrf_console', name: 'Floor Console IDU', prefix: 'IDU', layer: 'vrf', w: 64, h: 28, color: '#38bdf8', hp: 2, tr: 1.6, cfm: 600, spec: '2.0 HP Floor', elev: '0.2m' },
+        { type: 'vrf_erv', name: 'FAU / TFA / ERV', prefix: 'ERV', layer: 'vrf', w: 96, h: 58, color: '#10b981', hp: 0, tr: 0, cfm: 1500, spec: '1500 CFM ERV', elev: '3.1m' },
+        { type: 'vrf_refnet', name: 'Refnet Y-Branch', prefix: 'REF', layer: 'refpipe', w: 46, h: 36, color: '#f97316', hp: 0, tr: 0, cfm: 0, spec: 'Y-Joint', elev: '3.0m' },
+        { type: 'vrf_header', name: 'Header Manifold', prefix: 'HDR', layer: 'refpipe', w: 64, h: 32, color: '#f97316', hp: 0, tr: 0, cfm: 0, spec: '6-Port Header', elev: '3.0m' },
+        { type: 'vrf_bsbox', name: 'BS Box / BC Ctrl', prefix: 'BS', layer: 'vrf', w: 58, h: 40, color: '#ea580c', hp: 0, tr: 0, cfm: 0, spec: '3-Pipe HR Box', elev: '3.0m' }
+      ]
+    },
+    {
+      cat: 'Ducting & Air Distribution',
+      items: [
+        { type: 'diffuser_4w', name: 'Supply Diffuser', prefix: 'SD', layer: 'duct', w: 46, h: 46, color: '#38bdf8', hp: 0, tr: 0, cfm: 350, spec: '600x600 4W', elev: '2.8m' },
+        { type: 'return_grille', name: 'Return Grille', prefix: 'RG', layer: 'duct', w: 54, h: 32, color: '#ec4899', hp: 0, tr: 0, cfm: 350, spec: '600x300 RG', elev: '2.8m' },
+        { type: 'exhaust_louver', name: 'Exhaust / FA Louver', prefix: 'EL', layer: 'duct', w: 52, h: 28, color: '#f59e0b', hp: 0, tr: 0, cfm: 400, spec: 'Weather Louver', elev: '2.8m' },
+        { type: 'vav_vcd', name: 'VAV / VCD Damper', prefix: 'VCD', layer: 'duct', w: 48, h: 32, color: '#0ea5e9', hp: 0, tr: 0, cfm: 0, spec: '400x250 VCD', elev: '3.0m' },
+        { type: 'fire_damper', name: 'Fire / Smoke Damper', prefix: 'FD', layer: 'fire', w: 44, h: 34, color: '#ef4444', hp: 0, tr: 0, cfm: 0, spec: '2Hr Rated FD', elev: '3.0m' },
+        { type: 'inline_fan', name: 'Inline / Jet Fan', prefix: 'EF', layer: 'duct', w: 56, h: 42, color: '#f59e0b', hp: 0, tr: 0, cfm: 800, spec: '800 CFM Inline', elev: '3.0m' },
+        { type: 'duct_elbow', name: 'Duct 90° Elbow', prefix: 'ELB', layer: 'duct', w: 52, h: 52, color: '#38bdf8', hp: 0, tr: 0, cfm: 0, spec: '400x250', elev: '3.0m' },
+        { type: 'duct_tee', name: 'Duct Tee', prefix: 'TEE', layer: 'duct', w: 64, h: 48, color: '#38bdf8', hp: 0, tr: 0, cfm: 0, spec: '400x250', elev: '3.0m' },
+        { type: 'duct_reducer', name: 'Duct Reducer', prefix: 'RED', layer: 'duct', w: 48, h: 36, color: '#38bdf8', hp: 0, tr: 0, cfm: 0, spec: '400->300', elev: '3.0m' }
+      ]
+    },
+    {
+      cat: 'MEP Coordination',
+      items: [
+        { type: 'mep_db', name: 'HVAC DB / Panel', prefix: 'DB', layer: 'elec', w: 56, h: 32, color: '#a855f7', hp: 0, tr: 0, cfm: 0, spec: '3-Ph 415V DB', elev: '1.5m' },
+        { type: 'mep_isolator', name: 'Isolator Switch', prefix: 'ISO', layer: 'elec', w: 30, h: 30, color: '#c084fc', hp: 0, tr: 0, cfm: 0, spec: '3-Ph 32A IP65', elev: '1.5m' },
+        { type: 'mep_remote', name: 'Wired Remote / T-Stat', prefix: 'RC', layer: 'elec', w: 28, h: 28, color: '#2dd4bf', hp: 0, tr: 0, cfm: 0, spec: 'Wired Ctrl', elev: '1.4m' },
+        { type: 'mep_bms', name: 'Central Ctrl / BMS', prefix: 'BMS', layer: 'elec', w: 48, h: 32, color: '#818cf8', hp: 0, tr: 0, cfm: 0, spec: 'BACnet GW', elev: '1.5m' },
+        { type: 'mep_drain_pump', name: 'Condensate Pump', prefix: 'CP', layer: 'drain', w: 34, h: 34, color: '#06b6d4', hp: 0, tr: 0, cfm: 0, spec: 'Lift 1.2m', elev: '2.9m' },
+        { type: 'mep_floor_drain', name: 'Floor Drain / Trap', prefix: 'FDN', layer: 'drain', w: 30, h: 30, color: '#22d3ee', hp: 0, tr: 0, cfm: 0, spec: 'Ø50 Trap', elev: '0.0m' },
+        { type: 'mep_shaft', name: 'MEP Riser / Shaft', prefix: 'SHF', layer: 'arch', w: 72, h: 52, color: '#94a3b8', hp: 0, tr: 0, cfm: 0, spec: 'HVAC Shaft UP/DN', elev: 'All' },
+        { type: 'fire_sprinkler', name: 'Fire Sprinkler', prefix: 'SPK', layer: 'fire', w: 26, h: 26, color: '#ef4444', hp: 0, tr: 0, cfm: 0, spec: 'Pendent 68°C', elev: '2.8m' },
+        { type: 'fire_smoke', name: 'Smoke Detector', prefix: 'SDT', layer: 'fire', w: 26, h: 26, color: '#f87171', hp: 0, tr: 0, cfm: 0, spec: 'Optical SD', elev: '2.8m' }
+      ]
+    },
+    {
+      cat: 'Architecture & Annotations',
+      items: [
+        { type: 'arch_wall', name: 'Wall Segment', prefix: 'W', layer: 'arch', w: 160, h: 10, color: '#64748b', hp: 0, tr: 0, cfm: 0, spec: '200mm Wall', elev: '0.0m' },
+        { type: 'arch_door', name: 'Door Swing', prefix: 'D', layer: 'arch', w: 44, h: 44, color: '#94a3b8', hp: 0, tr: 0, cfm: 0, spec: '900mm Door', elev: '0.0m' },
+        { type: 'arch_column', name: 'Structural Column', prefix: 'COL', layer: 'arch', w: 36, h: 36, color: '#475569', hp: 0, tr: 0, cfm: 0, spec: '450x450 RCC', elev: 'All' },
+        { type: 'annot_room', name: 'Room Load Tag', prefix: 'RM', layer: 'annot', w: 112, h: 48, color: '#facc15', hp: 0, tr: 2.5, cfm: 0, spec: 'Office · 32 m²', elev: '' },
+        { type: 'annot_note', name: 'Callout / Note', prefix: 'NT', layer: 'annot', w: 110, h: 30, color: '#fde047', hp: 0, tr: 0, cfm: 0, spec: 'MEP Note', elev: '' },
+        { type: 'annot_north', name: 'North Arrow', prefix: 'N', layer: 'annot', w: 42, h: 52, color: '#f8fafc', hp: 0, tr: 0, cfm: 0, spec: 'NORTH', elev: '' }
+      ]
+    }
+  ];
+
+  const ROUTE_TYPES = [
+    { type: 'ref_2pipe', name: 'Refrigerant 2-Pipe (HP)', layer: 'refpipe', color: '#f97316', width: 4, style: 'double', size: 'Ø9.5 / Ø19.1 mm (3/8" & 3/4")', cfm: 0, slope: '' },
+    { type: 'ref_3pipe', name: 'Refrigerant 3-Pipe (HR)', layer: 'refpipe', color: '#ea580c', width: 6, style: 'triple', size: 'Ø9.5 / 15.9 / 19.1 mm', cfm: 0, slope: '' },
+    { type: 'condensate', name: 'Condensate Drain Pipe', layer: 'drain', color: '#06b6d4', width: 3, style: 'dashed', size: 'Ø25mm UPVC', cfm: 0, slope: '1:100' },
+    { type: 'vrf_comm', name: 'VRF Control / Comm Cable', layer: 'elec', color: '#a855f7', width: 2.5, style: 'dotted', size: '2C×1.25mm² Shld', cfm: 0, slope: '' },
+    { type: 'duct_sa', name: 'Supply Air Duct (SA)', layer: 'duct', color: '#0ea5e9', width: 16, style: 'duct', size: '400×250 mm', cfm: 1200, slope: '' },
+    { type: 'duct_ra', name: 'Return Air Duct (RA)', layer: 'duct', color: '#ec4899', width: 16, style: 'duct', size: '400×250 mm', cfm: 1100, slope: '' },
+    { type: 'duct_fa', name: 'Fresh Air Duct (FA)', layer: 'duct', color: '#10b981', width: 14, style: 'duct', size: '300×200 mm', cfm: 600, slope: '' },
+    { type: 'duct_ea', name: 'Exhaust Air Duct (EA)', layer: 'duct', color: '#f59e0b', width: 14, style: 'duct', size: '300×200 mm', cfm: 500, slope: '' },
+    { type: 'dimension', name: 'Linear Dimension Tool', layer: 'annot', color: '#facc15', width: 1.5, style: 'dim', size: '', cfm: 0, slope: '' }
+  ];
+
+  const ALL_SYMBOLS = SYMBOL_CATEGORIES.flatMap(c => c.items);
+
+  // =========================================================================
+  // 2. APPLICATION STATE
+  // =========================================================================
+  const state = {
+    elements: [],
+    routes: [],
+    layers: JSON.parse(JSON.stringify(DEFAULT_LAYERS)),
+    selected: null,
+    camera: { x: 0, y: 0, zoom: 1 },
+    pxPerMeter: 40,
+    units: 'metric',
+    snapMeters: [0.5, 0.25, 0.1, 0],
+    snapIdx: 0,
+    ortho: true,
+    darkTheme: true,
+    showTags: true,
+    floorPlan: { img: null, dataUrl: null, opacity: 0.45, width: 0, height: 0 },
+    meta: {
+      project: 'Maxcool VRF & MEP HVAC Layout',
+      client: 'Apex Infra Pvt. Ltd.',
+      floor: '2nd Floor — East Wing',
+      dwgNo: 'MC-VRF-101',
+      rev: 'R0',
+      drawnBy: 'Maxcool Eng.',
+      checkedBy: 'Sr. HVAC Eng.'
+    },
+    tool: 'select',
+    activeRouteType: null,
+    activeRouteSize: '',
+    draftPoints: [],
+    hoverWorld: null,
+    calibPoints: [],
+    mode: 'idle',
+    dragOffset: { x: 0, y: 0 },
+    panStart: { x: 0, y: 0, camX: 0, camY: 0 },
+    pointers: new Map(),
+    pinchStartDist: 0,
+    pinchStartZoom: 1,
+    lastTapTime: 0,
+    history: [],
+    historyIdx: -1,
+    sidebarTab: 'symbols',
+    propsOpen: false
+  };
+
+  // =========================================================================
+  // 3. DOM REFERENCES
+  // =========================================================================
+  const canvas = document.getElementById('cadCanvas');
+  const ctx = canvas.getContext('2d');
+  const stage = document.getElementById('stage');
+  const sidebarBody = document.getElementById('sidebarBody');
+  const drawer = document.getElementById('mobileDrawer');
+  const drawerBackdrop = document.getElementById('drawerBackdrop');
+  const drawerTitle = document.getElementById('drawerTitle');
+  const drawerBody = document.getElementById('drawerBody');
+  const routeBanner = document.getElementById('routeBanner');
+  const routeBannerTxt = document.getElementById('routeBannerTxt');
+  const routeSizeSelect = document.getElementById('routeSizeSelect');
+  const inspector = document.getElementById('inspector');
+  const inspGrid = document.getElementById('inspGrid');
+  const inspQuickSize = document.getElementById('inspQuickSize');
+  const toastEl = document.getElementById('toast');
+
+  // =========================================================================
+  // 4. HELPERS & UNITS
+  // =========================================================================
+  let toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  function uid(prefix = 'id') {
+    return prefix + '_' + Math.random().toString(36).slice(2, 9);
+  }
+
+  function nextTag(prefix) {
+    let max = 0;
+    const re = new RegExp('^' + prefix + '-(\\d+)$');
+    state.elements.forEach(e => {
+      const m = (e.tag || '').match(re);
+      if (m) max = Math.max(max, parseInt(m[1], 10));
+    });
+    return `${prefix}-${String(max + 1).padStart(2, '0')}`;
+  }
+
+  function getLayer(id) {
+    return state.layers.find(l => l.id === id) || { visible: true, locked: false };
+  }
+
+  function isLayerEditable(id) {
+    const l = getLayer(id);
+    return l.visible && !l.locked;
+  }
+
+  function snapPx() {
+    const m = state.snapMeters[state.snapIdx];
+    return m > 0 ? m * state.pxPerMeter : 0;
+  }
+
+  function snapVal(v) {
+    const s = snapPx();
+    return s > 0 ? Math.round(v / s) * s : Math.round(v);
+  }
+
+  function normAngle(a) {
+    let d = Math.round(a) % 360;
+    if (d < 0) d += 360;
+    return d;
+  }
+
+  function fmtLen(px) {
+    const meters = px / state.pxPerMeter;
+    if (state.units === 'imperial') {
+      const ft = meters * 3.28084;
+      return `${ft.toFixed(1)} ft`;
+    }
+    return `${meters.toFixed(2)} m`;
+  }
+
+  function routeLengthPx(pts) {
+    let sum = 0;
+    for (let i = 1; i < pts.length; i++) {
+      sum += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+    }
+    return sum;
+  }
+
+  function applyOrtho(prev, curr) {
+    if (!state.ortho || !prev) return curr;
+    const dx = curr.x - prev.x;
+    const dy = curr.y - prev.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 1) return curr;
+    const angle = Math.atan2(dy, dx);
+    const snappedAngle = Math.round(angle / (Math.PI / 4)) * (Math.PI / 4);
+    return {
+      x: snapVal(prev.x + Math.cos(snappedAngle) * dist),
+      y: snapVal(prev.y + Math.sin(snappedAngle) * dist)
+    };
+  }
+
+  function screenToWorld(sx, sy) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (sx - r.width / 2) / state.camera.zoom - state.camera.x,
+      y: (sy - r.height / 2) / state.camera.zoom - state.camera.y
+    };
+  }
+
+  function getSelectedItem() {
+    if (!state.selected) return null;
+    if (state.selected.kind === 'el') return state.elements.find(e => e.id === state.selected.id) || null;
+    return state.routes.find(r => r.id === state.selected.id) || null;
+  }
+
+  function populateSizeDropdown(selectEl, routeType, currentSize) {
+    const list = STANDARD_ROUTE_SIZES[routeType] || [];
+    if (!list.length) {
+      selectEl.classList.add('hidden');
+      selectEl.innerHTML = '';
+      return false;
+    }
+    const hasCurrent = currentSize && list.includes(currentSize);
+    let html = '';
+    if (currentSize && !hasCurrent) {
+      html += `<option value="${currentSize.replace(/"/g, '&quot;')}" selected>${currentSize} (Custom)</option>`;
+    }
+    html += list.map(sz => `<option value="${sz.replace(/"/g, '&quot;')}" ${sz === currentSize ? 'selected' : ''}>${sz}</option>`).join('');
+    selectEl.innerHTML = html;
+    selectEl.classList.remove('hidden');
+    return true;
+  }
+
+  // =========================================================================
+  // 5. HISTORY & PERSISTENCE
+  // =========================================================================
+  function saveHistory() {
+    const snap = JSON.stringify({ elements: state.elements, routes: state.routes });
+    if (state.historyIdx >= 0 && state.history[state.historyIdx] === snap) return;
+    state.history = state.history.slice(0, state.historyIdx + 1);
+    state.history.push(snap);
+    if (state.history.length > 50) state.history.shift();
+    state.historyIdx = state.history.length - 1;
+    updateUndoRedo();
+    updateVrfStats();
+    persistLocal();
+  }
+
+  function updateUndoRedo() {
+    document.getElementById('btnUndo').disabled = state.historyIdx <= 0;
+    document.getElementById('btnRedo').disabled = state.historyIdx >= state.history.length - 1;
+  }
+
+  function undo() {
+    if (state.historyIdx <= 0) return;
+    state.historyIdx--;
+    const d = JSON.parse(state.history[state.historyIdx]);
+    state.elements = d.elements;
+    state.routes = d.routes;
+    if (!getSelectedItem()) state.selected = null;
+    updateUndoRedo();
+    updateVrfStats();
+    syncInspector();
+    render();
+  }
+
+  function redo() {
+    if (state.historyIdx >= state.history.length - 1) return;
+    state.historyIdx++;
+    const d = JSON.parse(state.history[state.historyIdx]);
+    state.elements = d.elements;
+    state.routes = d.routes;
+    if (!getSelectedItem()) state.selected = null;
+    updateUndoRedo();
+    updateVrfStats();
+    syncInspector();
+    render();
+  }
+
+  function persistLocal() {
+    try {
+      const payload = {
+        elements: state.elements,
+        routes: state.routes,
+        layers: state.layers,
+        pxPerMeter: state.pxPerMeter,
+        units: state.units,
+        meta: state.meta
+      };
+      localStorage.setItem('maxcool_design_app_v1', JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function loadLocal() {
+    try {
+      const raw = localStorage.getItem('maxcool_design_app_v1') || localStorage.getItem('vrf_mep_cad_v2');
+      if (!raw) return false;
+      const d = JSON.parse(raw);
+      if (Array.isArray(d.elements)) state.elements = d.elements;
+      if (Array.isArray(d.routes)) state.routes = d.routes;
+      if (Array.isArray(d.layers)) state.layers = d.layers;
+      if (d.pxPerMeter) state.pxPerMeter = d.pxPerMeter;
+      if (d.units) state.units = d.units;
+      if (d.meta) state.meta = Object.assign(state.meta, d.meta);
+      return state.elements.length > 0 || state.routes.length > 0;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // =========================================================================
+  // 6. VRF ANALYZER & BOQ ENGINE
+  // =========================================================================
+  function calcVrfStats() {
+    let oduHp = 0, oduTr = 0, iduHp = 0, iduTr = 0, totalCfm = 0, refnets = 0, iduCount = 0, oduCount = 0;
+    state.elements.forEach(e => {
+      const hp = parseFloat(e.hp) || 0;
+      const tr = parseFloat(e.tr) || 0;
+      const cfm = parseFloat(e.cfm) || 0;
+      if (e.type === 'vrf_odu_master' || e.type === 'vrf_odu_slave') {
+        oduHp += hp; oduTr += tr || hp * 0.8; oduCount++;
+      } else if (e.type.startsWith('vrf_') && !['vrf_refnet', 'vrf_header', 'vrf_bsbox', 'vrf_erv'].includes(e.type)) {
+        iduHp += hp; iduTr += tr || hp * 0.8; iduCount++;
+      }
+      if (e.type === 'vrf_refnet') refnets++;
+      totalCfm += cfm;
+    });
+    const ratio = oduHp > 0 ? (iduHp / oduHp) * 100 : 0;
+    let status = 'No ODU', cls = 'badge-warn';
+    if (oduHp > 0) {
+      if (ratio >= 80 && ratio <= 130) { status = 'Optimal'; cls = 'badge-ok'; }
+      else if (ratio > 130) { status = 'Overload!'; cls = 'badge-err'; }
+      else { status = 'Underloaded'; cls = 'badge-warn'; }
+    }
+    return { oduHp, oduTr, iduHp, iduTr, iduKw: iduHp * 2.8, ratio, status, cls, totalCfm, refnets, iduCount, oduCount };
+  }
+
+  function updateVrfStats() {
+    const s = calcVrfStats();
+    document.getElementById('statOdu').textContent = `${s.oduHp.toFixed(1)} HP`;
+    document.getElementById('statIdu').textContent = `${s.iduHp.toFixed(1)} HP (${s.iduTr.toFixed(1)} TR)`;
+    const badge = document.getElementById('statDivBadge');
+    badge.textContent = `${s.ratio.toFixed(0)}% ${s.status}`;
+    badge.className = `badge ${s.cls}`;
+    document.getElementById('statCfm').textContent = `${Math.round(s.totalCfm)} CFM`;
+    document.getElementById('statRef').textContent = s.refnets;
+    document.getElementById('hdrDrawingNo').textContent = `${state.meta.dwgNo} · ${state.meta.rev}`;
+  }
+
+  function buildBoqData() {
+    const eqMap = new Map();
+    state.elements.forEach(e => {
+      if (e.layer === 'annot' || e.type === 'arch_wall' || e.type === 'arch_door' || e.type === 'arch_column') return;
+      const key = `${e.name}|${e.spec || ''}`;
+      if (!eqMap.has(key)) eqMap.set(key, { name: e.name, spec: e.spec || '-', qty: 0, tags: [], hp: 0, cfm: 0 });
+      const row = eqMap.get(key);
+      row.qty++;
+      if (e.tag) row.tags.push(e.tag);
+      row.hp += parseFloat(e.hp) || 0;
+      row.cfm += parseFloat(e.cfm) || 0;
+    });
+
+    const routeMap = new Map();
+    state.routes.forEach(r => {
+      if (r.type === 'dimension') return;
+      const key = `${r.name}|${r.size || ''}`;
+      if (!routeMap.has(key)) routeMap.set(key, { name: r.name, size: r.size || '-', lenPx: 0, count: 0 });
+      const row = routeMap.get(key);
+      row.lenPx += routeLengthPx(r.points);
+      row.count++;
+    });
+
+    return {
+      equipment: Array.from(eqMap.values()),
+      routes: Array.from(routeMap.values())
+    };
+  }
+
+  // =========================================================================
+  // 7. SIDEBAR & DRAWER CONTENT RENDERERS
+  // =========================================================================
+  function renderPanelHTML(tab) {
+    if (tab === 'symbols') {
+      return SYMBOL_CATEGORIES.map(c => `
+        <div class="cat-title">${c.cat}</div>
+        <div class="sym-grid">
+          ${c.items.map(it => `
+            <button class="sym-card" data-add-sym="${it.type}">
+              <span style="color:${it.color};font-size:15px;font-weight:800;">${it.prefix}</span>
+              <span>${it.name}</span>
+              <small>${it.spec}</small>
+            </button>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+    if (tab === 'route') {
+      return `
+        <div class="cat-title">Tap a Route Type, Choose Size &amp; Tap Points</div>
+        ${ROUTE_TYPES.map(rt => `
+          <button class="route-card" data-start-route="${rt.type}">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="route-swatch" style="background:${rt.color};"></div>
+              <div>
+                <div style="font-size:12px;font-weight:700;">${rt.name}</div>
+                <div style="font-size:10px;color:var(--text-muted);">${rt.size || 'Auto Length Readout'}</div>
+              </div>
+            </div>
+            <span style="font-size:11px;color:var(--accent-hover);font-weight:700;">Draw →</span>
+          </button>
+        `).join('')}
+      `;
+    }
+    if (tab === 'layers') {
+      return `
+        <div class="cat-title">MEP Layer Visibility &amp; Lock</div>
+        ${state.layers.map(l => `
+          <div class="layer-row">
+            <div class="layer-left">
+              <span class="layer-dot" style="background:${l.color};"></span>
+              <span style="font-weight:600;opacity:${l.visible ? 1 : 0.45};">${l.name}</span>
+            </div>
+            <div style="display:flex;gap:5px;">
+              <button class="mini-btn" data-lvis="${l.id}">${l.visible ? '👁' : '🚫'}</button>
+              <button class="mini-btn" data-llock="${l.id}">${l.locked ? '🔒' : '🔓'}</button>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+    if (tab === 'plan') {
+      return `
+        <div class="cat-title">Floor Plan Background</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+          <button id="btnUploadFpPanel" class="icon-btn primary" style="height:38px;">Upload Floor Plan Image</button>
+          <button id="btnStartCalibPanel" class="icon-btn" style="height:36px;">2-Point Scale Calibrator</button>
+          ${state.floorPlan.img ? `<button id="btnClearFpPanel" class="icon-btn danger" style="height:34px;">Remove Floor Plan</button>` : ''}
+        </div>
+        <div class="cat-title">Scale &amp; Units</div>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Pixels per Meter (Current: ${state.pxPerMeter.toFixed(1)} px/m)</label>
+          <input id="inputPxPerM" type="number" min="10" max="200" step="1" value="${Math.round(state.pxPerMeter)}" />
+        </div>
+        <div class="field">
+          <label>Display Units</label>
+          <select id="selectUnitsPanel">
+            <option value="metric" ${state.units === 'metric' ? 'selected' : ''}>Metric (m / mm / kW / TR)</option>
+            <option value="imperial" ${state.units === 'imperial' ? 'selected' : ''}>Imperial (ft / in / TR)</option>
+          </select>
+        </div>
+      `;
+    }
+    return '';
+  }
+
+  function bindPanelEvents(container) {
+    container.querySelectorAll('[data-add-sym]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        addSymbol(btn.getAttribute('data-add-sym'));
+        closeDrawer();
+      });
+    });
+    container.querySelectorAll('[data-start-route]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        startRouteMode(btn.getAttribute('data-start-route'));
+        closeDrawer();
+      });
+    });
+    container.querySelectorAll('[data-lvis]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const l = getLayer(btn.getAttribute('data-lvis'));
+        l.visible = !l.visible;
+        refreshPanels();
+        render();
+      });
+    });
+    container.querySelectorAll('[data-llock]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const l = getLayer(btn.getAttribute('data-llock'));
+        l.locked = !l.locked;
+        refreshPanels();
+      });
+    });
+    const up = container.querySelector('#btnUploadFpPanel');
+    if (up) up.addEventListener('click', () => document.getElementById('fileFloorPlan').click());
+    const cal = container.querySelector('#btnStartCalibPanel');
+    if (cal) cal.addEventListener('click', () => { startCalibrateMode(); closeDrawer(); });
+    const clr = container.querySelector('#btnClearFpPanel');
+    if (clr) clr.addEventListener('click', () => {
+      state.floorPlan.img = null;
+      document.getElementById('fpQuickBar').classList.add('hidden');
+      refreshPanels();
+      render();
+      toast('Floor plan removed');
+    });
+    const ppm = container.querySelector('#inputPxPerM');
+    if (ppm) ppm.addEventListener('change', () => {
+      state.pxPerMeter = Math.max(10, Math.min(200, parseFloat(ppm.value) || 40));
+      render();
+      toast(`Scale set to ${state.pxPerMeter} px/m`);
+    });
+    const uSel = container.querySelector('#selectUnitsPanel');
+    if (uSel) uSel.addEventListener('change', () => {
+      state.units = uSel.value;
+      document.getElementById('btnUnits').textContent = state.units === 'metric' ? 'Metric (m)' : 'Imperial (ft)';
+      render();
+    });
+  }
+
+  function refreshPanels() {
+    sidebarBody.innerHTML = renderPanelHTML(state.sidebarTab);
+    bindPanelEvents(sidebarBody);
+    if (drawer.classList.contains('show')) {
+      drawerBody.innerHTML = renderPanelHTML(state.sidebarTab);
+      bindPanelEvents(drawerBody);
+    }
+  }
+
+  function openDrawer(tab, title) {
+    state.sidebarTab = tab;
+    drawerTitle.textContent = title;
+    drawerBody.innerHTML = renderPanelHTML(tab);
+    bindPanelEvents(drawerBody);
+    drawerBackdrop.classList.add('show');
+    drawer.classList.add('show');
+  }
+  function closeDrawer() {
+    drawerBackdrop.classList.remove('show');
+    drawer.classList.remove('show');
+  }
+
+  // =========================================================================
+  // 8. ADDING SYMBOLS & POLYLINE ROUTING
+  // =========================================================================
+  function addSymbol(type) {
+    const def = ALL_SYMBOLS.find(s => s.type === type);
+    if (!def) return;
+    cancelToolMode();
+    const off = (state.elements.length % 6) * 14;
+    const el = {
+      id: uid('el'),
+      type: def.type,
+      name: def.name,
+      tag: nextTag(def.prefix),
+      layer: def.layer,
+      x: snapVal(-state.camera.x + off),
+      y: snapVal(-state.camera.y + off),
+      w: def.w,
+      h: def.h,
+      angle: 0,
+      flipH: false,
+      flipV: false,
+      locked: false,
+      color: def.color,
+      hp: def.hp,
+      tr: def.tr,
+      cfm: def.cfm,
+      spec: def.spec,
+      elev: def.elev,
+      notes: ''
+    };
+    state.elements.push(el);
+    state.selected = { kind: 'el', id: el.id };
+    saveHistory();
+    syncInspector();
+    render();
+    toast(`Added ${el.tag} (${el.name})`);
+  }
+
+  function startRouteMode(type) {
+    const rt = ROUTE_TYPES.find(r => r.type === type);
+    if (!rt) return;
+    state.tool = 'route';
+    state.activeRouteType = rt;
+    state.activeRouteSize = rt.size;
+    state.draftPoints = [];
+    state.selected = null;
+    syncInspector();
+    routeBannerTxt.textContent = rt.type === 'dimension'
+      ? 'Dimension: Tap 2 points'
+      : `Drawing ${rt.name}`;
+    populateSizeDropdown(routeSizeSelect, rt.type, rt.size);
+    routeBanner.classList.add('show');
+    render();
+  }
+
+  routeSizeSelect.addEventListener('change', () => {
+    state.activeRouteSize = routeSizeSelect.value;
+    render();
+  });
+
+  function finishRoute() {
+    if (state.tool !== 'route') return;
+    if (state.draftPoints.length >= 2) {
+      const rt = state.activeRouteType;
+      const chosenSize = state.activeRouteSize || rt.size;
+      const routeObj = {
+        id: uid('rt'),
+        type: rt.type,
+        name: rt.name,
+        layer: rt.layer,
+        color: rt.color,
+        width: rt.width,
+        style: rt.style,
+        size: chosenSize,
+        cfm: rt.cfm,
+        slope: rt.slope,
+        points: state.draftPoints.map(p => ({ x: p.x, y: p.y })),
+        label: chosenSize
+      };
+      state.routes.push(routeObj);
+      state.selected = { kind: 'route', id: routeObj.id };
+      saveHistory();
+      toast(`Saved ${rt.name} (${fmtLen(routeLengthPx(routeObj.points))})`);
+    }
+    cancelToolMode();
+    syncInspector();
+    render();
+  }
+
+  function startCalibrateMode() {
+    state.tool = 'calibrate';
+    state.calibPoints = [];
+    state.selected = null;
+    syncInspector();
+    routeBannerTxt.textContent = 'Calibrate: Tap 2 known points on Floor Plan';
+    routeSizeSelect.classList.add('hidden');
+    routeBanner.classList.add('show');
+    render();
+  }
+
+  function cancelToolMode() {
+    state.tool = 'select';
+    state.activeRouteType = null;
+    state.activeRouteSize = '';
+    state.draftPoints = [];
+    state.calibPoints = [];
+    routeSizeSelect.classList.add('hidden');
+    routeBanner.classList.remove('show');
+  }
+
+  // =========================================================================
+  // 9. CANVAS RENDERING ENGINE
+  // =========================================================================
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    const r = stage.getBoundingClientRect();
+    canvas.width = Math.floor(r.width * dpr);
+    canvas.height = Math.floor(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  window.addEventListener('resize', resizeCanvas);
+
+  function render(targetCtx = ctx, opts = {}) {
+    const w = opts.width || stage.clientWidth;
+    const h = opts.height || stage.clientHeight;
+    const zoom = opts.zoom !== undefined ? opts.zoom : state.camera.zoom;
+    const camX = opts.camX !== undefined ? opts.camX : state.camera.x;
+    const camY = opts.camY !== undefined ? opts.camY : state.camera.y;
+    const dark = opts.dark !== undefined ? opts.dark : state.darkTheme;
+    const showGrid = opts.showGrid !== undefined ? opts.showGrid : true;
+    const showSel = opts.showSel !== undefined ? opts.showSel : true;
+
+    targetCtx.fillStyle = dark ? '#0c1829' : '#ffffff';
+    targetCtx.fillRect(0, 0, w, h);
+
+    targetCtx.save();
+    targetCtx.translate(w / 2, h / 2);
+    targetCtx.scale(zoom, zoom);
+    targetCtx.translate(camX, camY);
+
+    if (showGrid) drawGrid(targetCtx, w, h, camX, camY, zoom, dark);
+
+    if (state.floorPlan.img && getLayer('floorplan').visible) {
+      targetCtx.save();
+      targetCtx.globalAlpha = state.floorPlan.opacity;
+      targetCtx.drawImage(
+        state.floorPlan.img,
+        -state.floorPlan.width / 2,
+        -state.floorPlan.height / 2,
+        state.floorPlan.width,
+        state.floorPlan.height
+      );
+      targetCtx.restore();
+    }
+
+    state.routes.forEach(rt => {
+      if (!getLayer(rt.layer).visible) return;
+      const isSel = showSel && state.selected && state.selected.kind === 'route' && state.selected.id === rt.id;
+      drawRoute(targetCtx, rt, dark, isSel, zoom);
+    });
+
+    state.elements.forEach(el => {
+      if (!getLayer(el.layer).visible) return;
+      drawSymbol(targetCtx, el, dark);
+    });
+
+    if (state.tool === 'route' && state.draftPoints.length > 0) {
+      const pts = [...state.draftPoints];
+      if (state.hoverWorld) pts.push(applyOrtho(pts[pts.length - 1], state.hoverWorld));
+      drawRoute(targetCtx, { ...state.activeRouteType, size: state.activeRouteSize, points: pts }, dark, true, zoom);
+    }
+    if (state.tool === 'calibrate' && state.calibPoints.length > 0) {
+      targetCtx.strokeStyle = '#facc15';
+      targetCtx.lineWidth = 2 / zoom;
+      state.calibPoints.forEach(p => {
+        targetCtx.beginPath();
+        targetCtx.arc(p.x, p.y, 6 / zoom, 0, Math.PI * 2);
+        targetCtx.stroke();
+      });
+    }
+
+    if (showSel && state.selected && state.selected.kind === 'el') {
+      const el = getSelectedItem();
+      if (el && getLayer(el.layer).visible) drawSelectionOverlay(targetCtx, el, zoom, dark);
+    }
+
+    targetCtx.restore();
+  }
+
+  function drawGrid(c, w, h, camX, camY, zoom, dark) {
+    const step = state.pxPerMeter * 0.5;
+    const major = state.pxPerMeter * 2;
+    const left = -w / (2 * zoom) - camX;
+    const right = w / (2 * zoom) - camX;
+    const top = -h / (2 * zoom) - camY;
+    const bottom = h / (2 * zoom) - camY;
+
+    c.lineWidth = 1 / zoom;
+    if (zoom > 0.45) {
+      c.strokeStyle = dark ? 'rgba(148,163,184,0.09)' : '#e2e8f0';
+      c.beginPath();
+      for (let x = Math.floor(left / step) * step; x <= right; x += step) {
+        c.moveTo(x, top); c.lineTo(x, bottom);
+      }
+      for (let y = Math.floor(top / step) * step; y <= bottom; y += step) {
+        c.moveTo(left, y); c.lineTo(right, y);
+      }
+      c.stroke();
+    }
+    c.strokeStyle = dark ? 'rgba(148,163,184,0.18)' : '#cbd5e1';
+    c.beginPath();
+    for (let x = Math.floor(left / major) * major; x <= right; x += major) {
+      c.moveTo(x, top); c.lineTo(x, bottom);
+    }
+    for (let y = Math.floor(top / major) * major; y <= bottom; y += major) {
+      c.moveTo(left, y); c.lineTo(right, y);
+    }
+    c.stroke();
+  }
+
+  function drawRoute(c, rt, dark, isSel, zoom) {
+    const pts = rt.points;
+    if (!pts || pts.length < 2) return;
+    c.save();
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+
+    if (rt.style === 'dim') {
+      const p1 = pts[0], p2 = pts[pts.length - 1];
+      const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+      const col = dark ? '#facc15' : '#b45309';
+      c.strokeStyle = isSel ? '#38bdf8' : col;
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(p1.x, p1.y); c.lineTo(p2.x, p2.y);
+      c.stroke();
+      [p1, p2].forEach(p => {
+        c.beginPath();
+        c.moveTo(p.x - Math.sin(ang) * 7, p.y + Math.cos(ang) * 7);
+        c.lineTo(p.x + Math.sin(ang) * 7, p.y - Math.cos(ang) * 7);
+        c.stroke();
+      });
+      const midX = (p1.x + p2.x) / 2, midY = (p1.y + p2.y) / 2;
+      const txt = fmtLen(Math.hypot(p2.x - p1.x, p2.y - p1.y));
+      c.fillStyle = dark ? '#0c1829' : '#ffffff';
+      c.font = '700 11px sans-serif';
+      const tw = c.measureText(txt).width + 8;
+      c.fillRect(midX - tw / 2, midY - 9, tw, 18);
+      c.fillStyle = isSel ? '#38bdf8' : col;
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(txt, midX, midY);
+      c.restore();
+      return;
+    }
+
+    const tracePath = () => {
+      c.beginPath();
+      c.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y);
+    };
+
+    if (rt.style === 'duct') {
+      c.strokeStyle = rt.color;
+      c.lineWidth = rt.width || 16;
+      tracePath(); c.stroke();
+      c.strokeStyle = dark ? '#0f2338' : '#f8fafc';
+      c.lineWidth = Math.max(2, (rt.width || 16) - 4);
+      tracePath(); c.stroke();
+    } else if (rt.style === 'double' || rt.style === 'triple') {
+      c.strokeStyle = rt.color;
+      c.lineWidth = rt.style === 'triple' ? 7 : 5;
+      tracePath(); c.stroke();
+      c.strokeStyle = dark ? '#0c1829' : '#ffffff';
+      c.lineWidth = 1.6;
+      tracePath(); c.stroke();
+    } else if (rt.style === 'dashed') {
+      c.setLineDash([8, 6]);
+      c.strokeStyle = rt.color;
+      c.lineWidth = 3;
+      tracePath(); c.stroke();
+      c.setLineDash([]);
+    } else if (rt.style === 'dotted') {
+      c.setLineDash([2, 6]);
+      c.strokeStyle = rt.color;
+      c.lineWidth = 2.5;
+      tracePath(); c.stroke();
+      c.setLineDash([]);
+    }
+
+    if (isSel) {
+      c.strokeStyle = '#38bdf8';
+      c.lineWidth = 2 / zoom;
+      c.setLineDash([4 / zoom, 4 / zoom]);
+      tracePath(); c.stroke();
+      c.setLineDash([]);
+      pts.forEach(p => {
+        c.fillStyle = '#38bdf8';
+        c.beginPath(); c.arc(p.x, p.y, 4 / zoom, 0, Math.PI * 2); c.fill();
+      });
+    }
+
+    if (state.showTags && (rt.size || rt.slope)) {
+      let bestI = 0, maxD = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const d = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+        if (d > maxD) { maxD = d; bestI = i; }
+      }
+      if (maxD > 30) {
+        const mx = (pts[bestI].x + pts[bestI - 1].x) / 2;
+        const my = (pts[bestI].y + pts[bestI - 1].y) / 2;
+        const lbl = [rt.size, rt.slope, fmtLen(routeLengthPx(pts))].filter(Boolean).join(' · ');
+        c.font = '600 9px sans-serif';
+        const tw = c.measureText(lbl).width + 8;
+        c.fillStyle = dark ? 'rgba(15,23,42,0.88)' : 'rgba(255,255,255,0.9)';
+        c.fillRect(mx - tw / 2, my - 8, tw, 16);
+        c.fillStyle = rt.color;
+        c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText(lbl, mx, my);
+      }
+    }
+    c.restore();
+  }
+
+  function drawSymbol(c, el, dark) {
+    c.save();
+    c.translate(el.x, el.y);
+    c.rotate((el.angle * Math.PI) / 180);
+    c.scale(el.flipH ? -1 : 1, el.flipV ? -1 : 1);
+
+    const hw = el.w / 2, hh = el.h / 2;
+    const col = el.color || '#0ea5e9';
+    const bg = dark ? 'rgba(15, 23, 42, 0.92)' : '#ffffff';
+    const ink = dark ? '#f1f5f9' : '#0f172a';
+
+    c.strokeStyle = col;
+    c.fillStyle = bg;
+    c.lineWidth = 2;
+
+    switch (el.type) {
+      case 'vrf_odu_master':
+      case 'vrf_odu_slave': {
+        c.fillRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw, -hh, el.w, el.h);
+        const fans = el.type === 'vrf_odu_master' ? [-hw * 0.45, hw * 0.45] : [0];
+        const r = Math.min(hw * 0.38, hh * 0.65);
+        fans.forEach(fx => {
+          c.beginPath(); c.arc(fx, 0, r, 0, Math.PI * 2); c.stroke();
+          c.beginPath(); c.moveTo(fx - r * 0.7, 0); c.lineTo(fx + r * 0.7, 0);
+          c.moveTo(fx, -r * 0.7); c.lineTo(fx, r * 0.7); c.stroke();
+        });
+        break;
+      }
+      case 'vrf_cassette4': {
+        c.fillRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw * 0.55, -hh * 0.55, el.w * 0.55, el.h * 0.55);
+        [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([dx, dy]) => {
+          drawArrow(c, dx * hw * 0.6, dy * hh * 0.6, dx * (hw + 6), dy * (hh + 6), 4);
+        });
+        break;
+      }
+      case 'vrf_cassette1':
+      case 'vrf_wall':
+      case 'vrf_console': {
+        c.fillRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw, -hh, el.w, el.h);
+        c.beginPath(); c.moveTo(-hw + 6, hh - 5); c.lineTo(hw - 6, hh - 5); c.stroke();
+        drawArrow(c, 0, hh, 0, hh + 8, 4);
+        break;
+      }
+      case 'vrf_ducted':
+      case 'vrf_erv': {
+        c.fillRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw, -hh, el.w, el.h);
+        c.beginPath(); c.moveTo(-hw, -hh); c.lineTo(hw, hh); c.stroke();
+        c.beginPath(); c.arc(hw * 0.45, 0, Math.min(hw, hh) * 0.45, 0, Math.PI * 2); c.stroke();
+        break;
+      }
+      case 'vrf_refnet': {
+        c.lineWidth = 3;
+        c.beginPath();
+        c.moveTo(-hw, 0); c.lineTo(0, 0);
+        c.lineTo(hw, -hh * 0.75);
+        c.moveTo(0, 0); c.lineTo(hw, hh * 0.75);
+        c.stroke();
+        c.fillStyle = col;
+        c.beginPath(); c.arc(0, 0, 4, 0, Math.PI * 2); c.fill();
+        break;
+      }
+      case 'vrf_header': {
+        c.fillRect(-hw, -hh * 0.5, el.w, el.h * 0.5);
+        c.strokeRect(-hw, -hh * 0.5, el.w, el.h * 0.5);
+        for (let i = -2; i <= 2; i++) {
+          const px = (i / 2.5) * hw;
+          c.beginPath(); c.moveTo(px, 0); c.lineTo(px, hh); c.stroke();
+        }
+        break;
+      }
+      case 'vrf_bsbox': {
+        c.fillRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw, -hh, el.w, el.h);
+        c.beginPath(); c.moveTo(-hw, 0); c.lineTo(hw, 0); c.stroke();
+        break;
+      }
+      case 'diffuser_4w': {
+        c.fillRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw, -hh, el.w, el.h);
+        c.beginPath(); c.moveTo(-hw, -hh); c.lineTo(hw, hh); c.moveTo(hw, -hh); c.lineTo(-hw, hh); c.stroke();
+        break;
+      }
+      case 'return_grille':
+      case 'exhaust_louver': {
+        c.fillRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw, -hh, el.w, el.h);
+        for (let y = -hh + 7; y < hh; y += 7) {
+          c.beginPath(); c.moveTo(-hw, y); c.lineTo(hw, y); c.stroke();
+        }
+        break;
+      }
+      case 'vav_vcd':
+      case 'fire_damper': {
+        c.fillRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw, -hh, el.w, el.h);
+        c.lineWidth = 2.5;
+        c.beginPath(); c.moveTo(-hw * 0.6, hh * 0.8); c.lineTo(hw * 0.6, -hh * 0.8); c.stroke();
+        break;
+      }
+      case 'inline_fan': {
+        c.fillRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw, -hh, el.w, el.h);
+        c.beginPath(); c.arc(0, 0, Math.min(hw, hh) * 0.75, 0, Math.PI * 2); c.stroke();
+        drawArrow(c, -hw * 0.5, 0, hw * 0.5, 0, 5);
+        break;
+      }
+      case 'duct_elbow': {
+        c.beginPath();
+        c.moveTo(-hw, hh); c.lineTo(-hw, -hh); c.lineTo(hw, -hh);
+        c.lineTo(hw, 0); c.lineTo(0, 0); c.lineTo(0, hh); c.closePath();
+        c.fill(); c.stroke();
+        break;
+      }
+      case 'duct_tee': {
+        c.beginPath();
+        c.moveTo(-hw, -hh); c.lineTo(hw, -hh); c.lineTo(hw, 0);
+        c.lineTo(hw * 0.4, 0); c.lineTo(hw * 0.4, hh); c.lineTo(-hw * 0.4, hh);
+        c.lineTo(-hw * 0.4, 0); c.lineTo(-hw, 0); c.closePath();
+        c.fill(); c.stroke();
+        break;
+      }
+      case 'duct_reducer': {
+        c.beginPath();
+        c.moveTo(-hw, -hh); c.lineTo(hw, -hh * 0.55);
+        c.lineTo(hw, hh * 0.55); c.lineTo(-hw, hh); c.closePath();
+        c.fill(); c.stroke();
+        break;
+      }
+      case 'mep_db':
+      case 'mep_bms': {
+        c.fillRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw, -hh, el.w, el.h);
+        c.fillStyle = col;
+        c.beginPath(); c.moveTo(-hw, -hh); c.lineTo(hw, -hh); c.lineTo(-hw, hh); c.closePath(); c.fill();
+        break;
+      }
+      case 'mep_isolator':
+      case 'mep_remote':
+      case 'mep_drain_pump': {
+        c.fillRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw, -hh, el.w, el.h);
+        break;
+      }
+      case 'mep_floor_drain':
+      case 'fire_sprinkler':
+      case 'fire_smoke': {
+        c.beginPath(); c.arc(0, 0, Math.min(hw, hh), 0, Math.PI * 2); c.fill(); c.stroke();
+        c.beginPath(); c.moveTo(-hw * 0.6, 0); c.lineTo(hw * 0.6, 0); c.moveTo(0, -hh * 0.6); c.lineTo(0, hh * 0.6); c.stroke();
+        break;
+      }
+      case 'mep_shaft': {
+        c.fillRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw, -hh, el.w, el.h);
+        c.beginPath(); c.moveTo(-hw, -hh); c.lineTo(hw, hh); c.moveTo(hw, -hh); c.lineTo(-hw, hh); c.stroke();
+        break;
+      }
+      case 'arch_wall': {
+        c.fillStyle = dark ? '#475569' : '#334155';
+        c.fillRect(-hw, -hh, el.w, el.h);
+        break;
+      }
+      case 'arch_column': {
+        c.fillStyle = dark ? '#64748b' : '#475569';
+        c.fillRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw, -hh, el.w, el.h);
+        break;
+      }
+      case 'arch_door': {
+        c.beginPath(); c.moveTo(-hw, hh); c.lineTo(-hw, -hh); c.stroke();
+        c.setLineDash([4, 3]);
+        c.beginPath(); c.arc(-hw, hh, el.w, -Math.PI / 2, 0); c.stroke();
+        c.setLineDash([]);
+        break;
+      }
+      case 'annot_room':
+      case 'annot_note': {
+        c.fillStyle = dark ? 'rgba(30,41,59,0.88)' : 'rgba(254,249,195,0.9)';
+        c.fillRect(-hw, -hh, el.w, el.h);
+        c.strokeRect(-hw, -hh, el.w, el.h);
+        break;
+      }
+      case 'annot_north': {
+        c.beginPath(); c.moveTo(0, -hh); c.lineTo(hw * 0.7, hh * 0.6); c.lineTo(0, hh * 0.25); c.lineTo(-hw * 0.7, hh * 0.6); c.closePath();
+        c.fillStyle = col; c.fill(); c.stroke();
+        break;
+      }
+    }
+
+    c.scale(el.flipH ? -1 : 1, el.flipV ? -1 : 1);
+
+    if (state.showTags && el.type !== 'arch_wall' && el.type !== 'arch_door') {
+      c.fillStyle = ink;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      if (el.type === 'annot_room' || el.type === 'annot_note') {
+        c.font = '700 10px sans-serif';
+        c.fillText(el.spec || el.tag, 0, el.tr ? -6 : 0);
+        if (el.tr) {
+          c.fillStyle = '#38bdf8';
+          c.font = '700 9px sans-serif';
+          c.fillText(`${el.tr} TR`, 0, 8);
+        }
+      } else {
+        c.font = '700 9px sans-serif';
+        c.fillText(el.tag || '', 0, hh + 10);
+        if (el.spec && el.w >= 45) {
+          c.fillStyle = dark ? '#94a3b8' : '#475569';
+          c.font = '600 8px sans-serif';
+          c.fillText(el.spec, 0, hh + 20);
+        }
+      }
+    }
+    c.restore();
+  }
+
+  function drawSelectionOverlay(c, el, zoom, dark) {
+    c.save();
+    c.translate(el.x, el.y);
+    c.rotate((el.angle * Math.PI) / 180);
+
+    const pad = 6 / zoom;
+    const hw = el.w / 2 + pad, hh = el.h / 2 + pad;
+    c.strokeStyle = '#38bdf8';
+    c.lineWidth = 1.5 / zoom;
+    c.setLineDash([5 / zoom, 3 / zoom]);
+    c.strokeRect(-hw, -hh, hw * 2, hh * 2);
+    c.setLineDash([]);
+
+    if (!el.locked) {
+      const rotY = -hh - 26 / zoom;
+      c.beginPath(); c.moveTo(0, -hh); c.lineTo(0, rotY); c.stroke();
+      c.fillStyle = '#0ea5e9'; c.strokeStyle = '#fff'; c.lineWidth = 2 / zoom;
+      c.beginPath(); c.arc(0, rotY, 8 / zoom, 0, Math.PI * 2); c.fill(); c.stroke();
+
+      const rs = 7 / zoom;
+      c.fillStyle = '#fff'; c.strokeStyle = '#0ea5e9';
+      c.fillRect(hw - rs, hh - rs, rs * 2, rs * 2);
+      c.strokeRect(hw - rs, hh - rs, rs * 2, rs * 2);
+    }
+
+    if (state.mode === 'rotate') {
+      c.save();
+      c.translate(0, -hh - 44 / zoom);
+      c.rotate((-el.angle * Math.PI) / 180);
+      const t = `${el.angle}°`;
+      c.font = `700 ${11 / zoom}px sans-serif`;
+      const tw = c.measureText(t).width + 10 / zoom;
+      c.fillStyle = '#0f172a';
+      c.fillRect(-tw / 2, -9 / zoom, tw, 18 / zoom);
+      c.fillStyle = '#38bdf8';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(t, 0, 0);
+      c.restore();
+    }
+    c.restore();
+  }
+
+  function drawArrow(c, x1, y1, x2, y2, head) {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    c.beginPath();
+    c.moveTo(x1, y1); c.lineTo(x2, y2);
+    c.lineTo(x2 - head * Math.cos(a - 0.5), y2 - head * Math.sin(a - 0.5));
+    c.moveTo(x2, y2);
+    c.lineTo(x2 - head * Math.cos(a + 0.5), y2 - head * Math.sin(a + 0.5));
+    c.stroke();
+  }
+
+  // =========================================================================
+  // 10. POINTER & TOUCH INTERACTIONS
+  // =========================================================================
+  function toLocal(el, wx, wy) {
+    const dx = wx - el.x, dy = wy - el.y;
+    const rad = (-el.angle * Math.PI) / 180;
+    return {
+      x: dx * Math.cos(rad) - dy * Math.sin(rad),
+      y: dx * Math.sin(rad) + dy * Math.cos(rad)
+    };
+  }
+
+  function distToSegment(px, py, x1, y1, x2, y2) {
+    const l2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+    if (l2 === 0) return Math.hypot(px - x1, py - y1);
+    let t = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / l2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (x1 + t * (x2 - x1)), py - (y1 + t * (y2 - y1)));
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    const r = canvas.getBoundingClientRect();
+    const sx = e.clientX - r.left, sy = e.clientY - r.top;
+    state.pointers.set(e.pointerId, { sx, sy });
+
+    if (state.pointers.size === 2) {
+      const pts = Array.from(state.pointers.values());
+      state.mode = 'pinch';
+      state.pinchStartDist = Math.hypot(pts[0].sx - pts[1].sx, pts[0].sy - pts[1].sy);
+      state.pinchStartZoom = state.camera.zoom;
+      return;
+    }
+
+    const world = screenToWorld(sx, sy);
+
+    if (state.tool === 'calibrate') {
+      state.calibPoints.push(world);
+      if (state.calibPoints.length === 2) {
+        const pxDist = Math.hypot(
+          state.calibPoints[1].x - state.calibPoints[0].x,
+          state.calibPoints[1].y - state.calibPoints[0].y
+        );
+        document.getElementById('calibPxTxt').textContent = `${Math.round(pxDist)} px`;
+        document.getElementById('calibUnitLbl').textContent = state.units === 'metric' ? 'Real Length (meters)' : 'Real Length (feet)';
+        document.getElementById('modalCalib').classList.add('show');
+        state._lastCalibPx = pxDist;
+      }
+      render();
+      return;
+    }
+
+    if (state.tool === 'route') {
+      let pt = { x: snapVal(world.x), y: snapVal(world.y) };
+      if (state.draftPoints.length > 0) {
+        pt = applyOrtho(state.draftPoints[state.draftPoints.length - 1], pt);
+      }
+      state.draftPoints.push(pt);
+      if (state.activeRouteType.type === 'dimension' && state.draftPoints.length === 2) {
+        finishRoute();
+        return;
+      }
+      render();
+      return;
+    }
+
+    const sel = getSelectedItem();
+    if (sel && state.selected.kind === 'el' && !sel.locked && isLayerEditable(sel.layer)) {
+      const loc = toLocal(sel, world.x, world.y);
+      const pad = 6 / state.camera.zoom;
+      const hw = sel.w / 2 + pad, hh = sel.h / 2 + pad;
+      const rotY = -hh - 26 / state.camera.zoom;
+      const hitR = 18 / state.camera.zoom;
+      if (Math.hypot(loc.x, loc.y - rotY) <= hitR) { state.mode = 'rotate'; render(); return; }
+      if (Math.hypot(loc.x - hw, loc.y - hh) <= hitR) { state.mode = 'resize'; return; }
+    }
+
+    for (let i = state.elements.length - 1; i >= 0; i--) {
+      const el = state.elements[i];
+      if (!isLayerEditable(el.layer)) continue;
+      const loc = toLocal(el, world.x, world.y);
+      const m = 8 / state.camera.zoom;
+      if (Math.abs(loc.x) <= el.w / 2 + m && Math.abs(loc.y) <= el.h / 2 + m) {
+        const now = Date.now();
+        if (state.selected && state.selected.id === el.id && now - state.lastTapTime < 320) {
+          state.propsOpen = true;
+        }
+        state.lastTapTime = now;
+        state.selected = { kind: 'el', id: el.id };
+        if (!el.locked) {
+          state.mode = 'drag';
+          state.dragOffset = { x: world.x - el.x, y: world.y - el.y };
+        }
+        syncInspector();
+        render();
+        return;
+      }
+    }
+
+    const routeHitTol = 12 / state.camera.zoom;
+    for (let i = state.routes.length - 1; i >= 0; i--) {
+      const rt = state.routes[i];
+      if (!isLayerEditable(rt.layer)) continue;
+      for (let j = 1; j < rt.points.length; j++) {
+        if (distToSegment(world.x, world.y, rt.points[j - 1].x, rt.points[j - 1].y, rt.points[j].x, rt.points[j].y) <= routeHitTol) {
+          state.selected = { kind: 'route', id: rt.id };
+          syncInspector();
+          render();
+          return;
+        }
+      }
+    }
+
+    state.selected = null;
+    state.mode = 'pan';
+    state.panStart = { x: sx, y: sy, camX: state.camera.x, camY: state.camera.y };
+    syncInspector();
+    render();
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    const sx = e.clientX - r.left, sy = e.clientY - r.top;
+    const world = screenToWorld(sx, sy);
+
+    if (state.tool === 'route' && state.draftPoints.length > 0) {
+      state.hoverWorld = world;
+      render();
+      return;
+    }
+
+    if (!state.pointers.has(e.pointerId)) return;
+    state.pointers.set(e.pointerId, { sx, sy });
+
+    if (state.mode === 'pinch' && state.pointers.size === 2) {
+      const pts = Array.from(state.pointers.values());
+      const dist = Math.hypot(pts[0].sx - pts[1].sx, pts[0].sy - pts[1].sy);
+      if (state.pinchStartDist > 0) setZoom(state.pinchStartZoom * (dist / state.pinchStartDist));
+      return;
+    }
+
+    const sel = getSelectedItem();
+    if (state.mode === 'drag' && sel && state.selected.kind === 'el') {
+      sel.x = snapVal(world.x - state.dragOffset.x);
+      sel.y = snapVal(world.y - state.dragOffset.y);
+      render();
+    } else if (state.mode === 'rotate' && sel) {
+      let deg = (Math.atan2(world.y - sel.y, world.x - sel.x) * 180) / Math.PI + 90;
+      if (state.ortho) deg = Math.round(deg / 15) * 15;
+      sel.angle = normAngle(deg);
+      document.getElementById('inspAngle').textContent = `${sel.angle}°`;
+      render();
+    } else if (state.mode === 'resize' && sel) {
+      const loc = toLocal(sel, world.x, world.y);
+      sel.w = Math.max(16, Math.min(800, snapVal(Math.abs(loc.x) * 2)));
+      sel.h = Math.max(10, Math.min(800, snapVal(Math.abs(loc.y) * 2)));
+      render();
+    } else if (state.mode === 'pan') {
+      state.camera.x = state.panStart.camX + (sx - state.panStart.x) / state.camera.zoom;
+      state.camera.y = state.panStart.camY + (sy - state.panStart.y) / state.camera.zoom;
+      render();
+    }
+  });
+
+  function endPointer(e) {
+    state.pointers.delete(e.pointerId);
+    if (['drag', 'rotate', 'resize'].includes(state.mode)) saveHistory();
+    if (state.pointers.size === 0) {
+      state.mode = 'idle';
+      render();
+    }
+  }
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', endPointer);
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    setZoom(state.camera.zoom * (e.deltaY < 0 ? 1.12 : 0.89));
+  }, { passive: false });
+
+  function setZoom(z) {
+    state.camera.zoom = Math.max(0.25, Math.min(3.5, z));
+    document.getElementById('zoomVal').textContent = `${Math.round(state.camera.zoom * 100)}%`;
+    render();
+  }
+
+  // =========================================================================
+  // 11. CONTEXTUAL INSPECTOR (WITH PIPE / DUCT SIZE DROPDOWN)
+  // =========================================================================
+  inspQuickSize.addEventListener('change', () => {
+    const item = getSelectedItem();
+    if (!item || state.selected.kind !== 'route') return;
+    item.size = inspQuickSize.value;
+    item.label = inspQuickSize.value;
+    saveHistory();
+    syncInspector();
+    render();
+    toast(`Size updated: ${item.size}`);
+  });
+
+  function syncInspector() {
+    const item = getSelectedItem();
+    if (!item) {
+      inspector.classList.remove('show');
+      return;
+    }
+    inspector.classList.add('show');
+    const isEl = state.selected.kind === 'el';
+    document.getElementById('inspRotGroup').style.display = isEl ? 'flex' : 'none';
+    document.getElementById('btnFlipH').style.display = isEl ? 'inline-flex' : 'none';
+    document.getElementById('btnFlipV').style.display = isEl ? 'inline-flex' : 'none';
+    document.getElementById('btnLockEl').style.display = isEl ? 'inline-flex' : 'none';
+    document.getElementById('btnDupEl').style.display = isEl ? 'inline-flex' : 'none';
+
+    if (!isEl) {
+      populateSizeDropdown(inspQuickSize, item.type, item.size);
+    } else {
+      inspQuickSize.classList.add('hidden');
+    }
+
+    document.getElementById('inspTag').textContent = isEl ? item.tag : fmtLen(routeLengthPx(item.points));
+    document.getElementById('inspName').textContent = item.name;
+    document.getElementById('inspAngle').textContent = isEl ? `${item.angle}°` : '';
+    if (isEl) document.getElementById('btnLockEl').textContent = item.locked ? '🔒' : '🔓';
+
+    inspGrid.classList.toggle('open', state.propsOpen);
+    if (isEl) {
+      inspGrid.innerHTML = `
+        <div class="field"><label>Tag ID</label><input data-prop="tag" value="${item.tag || ''}" /></div>
+        <div class="field"><label>Spec / Size</label><input data-prop="spec" value="${item.spec || ''}" /></div>
+        <div class="field"><label>Capacity (HP)</label><input type="number" step="0.5" data-prop="hp" value="${item.hp || 0}" /></div>
+        <div class="field"><label>Capacity (TR)</label><input type="number" step="0.1" data-prop="tr" value="${item.tr || 0}" /></div>
+        <div class="field"><label>Airflow (CFM)</label><input type="number" step="50" data-prop="cfm" value="${item.cfm || 0}" /></div>
+        <div class="field"><label>Elevation / FFL</label><input data-prop="elev" value="${item.elev || ''}" /></div>
+        <div class="field"><label>Angle (°)</label><input type="number" min="0" max="359" data-prop="angle" value="${item.angle}" /></div>
+        <div class="field"><label>W × H (px)</label><div style="display:flex;gap:4px;"><input type="number" data-prop="w" value="${Math.round(item.w)}" /><input type="number" data-prop="h" value="${Math.round(item.h)}" /></div></div>
+      `;
+    } else {
+      const presetList = STANDARD_ROUTE_SIZES[item.type] || [];
+      const presetOpts = presetList.map(sz => `<option value="${sz.replace(/"/g, '&quot;')}" ${sz === item.size ? 'selected' : ''}>${sz}</option>`).join('');
+      inspGrid.innerHTML = `
+        ${presetList.length ? `
+        <div class="field span-2">
+          <label>Select Standard Size</label>
+          <select id="propsStdSize">
+            <option value="">-- Choose from list --</option>
+            ${presetOpts}
+          </select>
+        </div>` : ''}
+        <div class="field span-2"><label>Custom Pipe / Duct Size</label><input data-prop="size" value="${(item.size || '').replace(/"/g, '&quot;')}" /></div>
+        <div class="field"><label>Slope</label><input data-prop="slope" value="${item.slope || ''}" /></div>
+        <div class="field"><label>Airflow (CFM)</label><input type="number" data-prop="cfm" value="${item.cfm || 0}" /></div>
+      `;
+      const stdSel = inspGrid.querySelector('#propsStdSize');
+      if (stdSel) {
+        stdSel.addEventListener('change', () => {
+          if (!stdSel.value) return;
+          item.size = stdSel.value;
+          item.label = stdSel.value;
+          saveHistory();
+          syncInspector();
+          render();
+        });
+      }
+    }
+
+    inspGrid.querySelectorAll('[data-prop]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        const k = inp.getAttribute('data-prop');
+        const numKeys = ['hp', 'tr', 'cfm', 'angle', 'w', 'h'];
+        item[k] = numKeys.includes(k) ? (parseFloat(inp.value) || 0) : inp.value;
+        if (k === 'angle') item.angle = normAngle(item.angle);
+        saveHistory();
+        syncInspector();
+        render();
+      });
+    });
+  }
+
+  document.querySelectorAll('.rot-step').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = getSelectedItem();
+      if (!el || state.selected.kind !== 'el' || el.locked) return;
+      el.angle = normAngle(el.angle + parseInt(btn.getAttribute('data-d'), 10));
+      saveHistory();
+      syncInspector();
+      render();
+    });
+  });
+  document.getElementById('btnFlipH').addEventListener('click', () => {
+    const el = getSelectedItem();
+    if (!el || el.locked) return;
+    el.flipH = !el.flipH; saveHistory(); render();
+  });
+  document.getElementById('btnFlipV').addEventListener('click', () => {
+    const el = getSelectedItem();
+    if (!el || el.locked) return;
+    el.flipV = !el.flipV; saveHistory(); render();
+  });
+  document.getElementById('btnLockEl').addEventListener('click', () => {
+    const el = getSelectedItem();
+    if (!el) return;
+    el.locked = !el.locked; saveHistory(); syncInspector(); render();
+  });
+  document.getElementById('btnDupEl').addEventListener('click', () => {
+    const el = getSelectedItem();
+    if (!el || state.selected.kind !== 'el') return;
+    const def = ALL_SYMBOLS.find(s => s.type === el.type);
+    const copy = { ...el, id: uid('el'), tag: nextTag(def ? def.prefix : 'EL'), x: el.x + 24, y: el.y + 24, locked: false };
+    state.elements.push(copy);
+    state.selected = { kind: 'el', id: copy.id };
+    saveHistory(); syncInspector(); render();
+    toast(`Duplicated as ${copy.tag}`);
+  });
+  document.getElementById('btnPropsToggle').addEventListener('click', () => {
+    state.propsOpen = !state.propsOpen;
+    syncInspector();
+  });
+  document.getElementById('btnDelEl').addEventListener('click', () => {
+    if (!state.selected) return;
+    if (state.selected.kind === 'el') state.elements = state.elements.filter(e => e.id !== state.selected.id);
+    else state.routes = state.routes.filter(r => r.id !== state.selected.id);
+    state.selected = null;
+    saveHistory(); syncInspector(); render();
+  });
+
+  // =========================================================================
+  // 12. INSTALL / DOWNLOAD STANDALONE HTML & HOSTING-READY ZIP
+  // =========================================================================
+  function getCleanAppHtml() {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('.modal-bg, .drawer, .drawer-backdrop, .inspector, .route-banner, .toast').forEach(n => n.classList.remove('show'));
+    const dynManifest = clone.querySelector('#dynamicManifestLink');
+    if (dynManifest) dynManifest.remove();
+    const sb = clone.querySelector('#sidebarBody');
+    if (sb) sb.innerHTML = '';
+    const db = clone.querySelector('#drawerBody');
+    if (db) db.innerHTML = '';
+    const ig = clone.querySelector('#inspGrid');
+    if (ig) ig.innerHTML = '';
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  function makeSingleFileZip(filename, contentStr) {
+    const enc = new TextEncoder();
+    const nameBytes = enc.encode(filename);
+    const dataBytes = enc.encode(contentStr);
+
+    // IEEE 802.3 CRC32
+    const crcTable = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      crcTable[i] = c >>> 0;
+    }
+    let crc = 0xffffffff;
+    for (let i = 0; i < dataBytes.length; i++) crc = crcTable[(crc ^ dataBytes[i]) & 0xff] ^ (crc >>> 8);
+    crc = (crc ^ 0xffffffff) >>> 0;
+
+    const lfhSize = 30 + nameBytes.length;
+    const cdhSize = 46 + nameBytes.length;
+    const eocdSize = 22;
+    const total = lfhSize + dataBytes.length + cdhSize + eocdSize;
+
+    const buf = new ArrayBuffer(total);
+    const view = new DataView(buf);
+    const u8 = new Uint8Array(buf);
+    let p = 0;
+
+    // Local File Header
+    view.setUint32(p, 0x04034b50, true); p += 4;
+    view.setUint16(p, 20, true); p += 2;
+    view.setUint16(p, 0x0800, true); p += 2;
+    view.setUint16(p, 0, true); p += 2;
+    view.setUint16(p, 0, true); p += 2;
+    view.setUint16(p, 0, true); p += 2;
+    view.setUint32(p, crc, true); p += 4;
+    view.setUint32(p, dataBytes.length, true); p += 4;
+    view.setUint32(p, dataBytes.length, true); p += 4;
+    view.setUint16(p, nameBytes.length, true); p += 2;
+    view.setUint16(p, 0, true); p += 2;
+    u8.set(nameBytes, p); p += nameBytes.length;
+
+    // File Data
+    u8.set(dataBytes, p); p += dataBytes.length;
+    const cdOffset = p;
+
+    // Central Directory Header
+    view.setUint32(p, 0x02014b50, true); p += 4;
+    view.setUint16(p, 20, true); p += 2;
+    view.setUint16(p, 20, true); p += 2;
+    view.setUint16(p, 0x0800, true); p += 2;
+    view.setUint16(p, 0, true); p += 2;
+    view.setUint16(p, 0, true); p += 2;
+    view.setUint16(p, 0, true); p += 2;
+    view.setUint32(p, crc, true); p += 4;
+    view.setUint32(p, dataBytes.length, true); p += 4;
+    view.setUint32(p, dataBytes.length, true); p += 4;
+    view.setUint16(p, nameBytes.length, true); p += 2;
+    view.setUint16(p, 0, true); p += 2;
+    view.setUint16(p, 0, true); p += 2;
+    view.setUint16(p, 0, true); p += 2;
+    view.setUint16(p, 0, true); p += 2;
+    view.setUint32(p, 0, true); p += 4;
+    view.setUint32(p, 0, true); p += 4;
+    u8.set(nameBytes, p); p += nameBytes.length;
+
+    // End of Central Directory Record
+    view.setUint32(p, 0x06054b50, true); p += 4;
+    view.setUint16(p, 0, true); p += 2;
+    view.setUint16(p, 0, true); p += 2;
+    view.setUint16(p, 1, true); p += 2;
+    view.setUint16(p, 1, true); p += 2;
+    view.setUint32(p, cdhSize, true); p += 4;
+    view.setUint32(p, cdOffset, true); p += 4;
+    view.setUint16(p, 0, true);
+
+    return new Blob([buf], { type: 'application/zip' });
+  }
+
+  document.getElementById('btnInstallApp').addEventListener('click', () => {
+    document.getElementById('modalInstall').classList.add('show');
+  });
+
+  document.getElementById('btnNativePwaInstall').addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const res = await deferredInstallPrompt.userChoice;
+    if (res.outcome === 'accepted') toast('Installing Maxcool Design App...');
+    deferredInstallPrompt = null;
+    document.getElementById('btnNativePwaInstall').classList.add('hidden');
+  });
+
+  document.getElementById('btnDownloadZip').addEventListener('click', () => {
+    const zipBlob = makeSingleFileZip('index.html', getCleanAppHtml());
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(zipBlob);
+    a.download = 'maxcool-design-app.zip';
+    a.click();
+    toast('Downloaded maxcool-design-app.zip');
+  });
+
+  document.getElementById('btnDownloadHtml').addEventListener('click', () => {
+    const blob = new Blob([getCleanAppHtml()], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    a.click();
+    toast('Downloaded index.html');
+  });
+
+  // =========================================================================
+  // 13. TOOLBAR, MODALS, EXPORTS & SAMPLE VRF PROJECT
+  // =========================================================================
+  document.getElementById('btnUndo').addEventListener('click', undo);
+  document.getElementById('btnRedo').addEventListener('click', redo);
+  document.getElementById('btnSnap').addEventListener('click', () => {
+    state.snapIdx = (state.snapIdx + 1) % state.snapMeters.length;
+    const m = state.snapMeters[state.snapIdx];
+    document.getElementById('snapTxt').textContent = m > 0 ? `${m}m` : 'Off';
+    document.getElementById('btnSnap').classList.toggle('active', m > 0);
+    toast(m > 0 ? `Snap: ${m}m` : 'Snap Off');
+  });
+  document.getElementById('btnOrtho').addEventListener('click', () => {
+    state.ortho = !state.ortho;
+    document.getElementById('btnOrtho').classList.toggle('active', state.ortho);
+    toast(state.ortho ? 'Ortho 90°/45° Lock ON' : 'Ortho Lock OFF');
+  });
+  document.getElementById('btnTheme').addEventListener('click', () => {
+    state.darkTheme = !state.darkTheme;
+    render();
+  });
+  document.getElementById('btnTags').addEventListener('click', () => {
+    state.showTags = !state.showTags;
+    document.getElementById('btnTags').classList.toggle('active', state.showTags);
+    render();
+  });
+  document.getElementById('btnUnits').addEventListener('click', () => {
+    state.units = state.units === 'metric' ? 'imperial' : 'metric';
+    document.getElementById('btnUnits').textContent = state.units === 'metric' ? 'Metric (m)' : 'Imperial (ft)';
+    render();
+  });
+
+  document.getElementById('btnZoomIn').addEventListener('click', () => setZoom(state.camera.zoom * 1.2));
+  document.getElementById('btnZoomOut').addEventListener('click', () => setZoom(state.camera.zoom / 1.2));
+  document.getElementById('btnFit').addEventListener('click', () => { state.camera.x = 0; state.camera.y = 0; setZoom(1); });
+
+  document.getElementById('btnRouteUndo').addEventListener('click', () => {
+    if (state.draftPoints.length > 0) { state.draftPoints.pop(); render(); }
+  });
+  document.getElementById('btnRouteFinish').addEventListener('click', finishRoute);
+  document.getElementById('btnRouteCancel').addEventListener('click', () => { cancelToolMode(); render(); });
+
+  document.querySelectorAll('.sidebar-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.sidebar-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      state.sidebarTab = tab.getAttribute('data-stab');
+      refreshPanels();
+    });
+  });
+
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = btn.getAttribute('data-mtab');
+      if (t === 'boq') { openBoqModal(); return; }
+      const titles = { symbols: 'VRF & MEP Symbols', route: 'Piping, Ducting & Dimensions', layers: 'MEP Layer Manager', plan: 'Floor Plan & Scale' };
+      openDrawer(t, titles[t] || t);
+    });
+  });
+  document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+  drawerBackdrop.addEventListener('click', closeDrawer);
+
+  document.querySelectorAll('.close-modal').forEach(b => {
+    b.addEventListener('click', () => b.closest('.modal-bg').classList.remove('show'));
+  });
+
+  document.getElementById('btnVrfCalc').addEventListener('click', () => {
+    const s = calcVrfStats();
+    document.getElementById('vrfModalBody').innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="layer-row"><span>Total ODU Capacity</span><b>${s.oduHp.toFixed(1)} HP (${s.oduTr.toFixed(1)} TR)</b></div>
+        <div class="layer-row"><span>Connected IDU Load</span><b>${s.iduHp.toFixed(1)} HP (${s.iduTr.toFixed(1)} TR)</b></div>
+        <div class="layer-row"><span>Cooling Capacity (kW)</span><b>${s.iduKw.toFixed(1)} kW</b></div>
+        <div class="layer-row"><span>Total Airflow</span><b>${Math.round(s.totalCfm)} CFM</b></div>
+        <div class="layer-row"><span>ODU / IDU Units</span><b>${s.oduCount} ODU · ${s.iduCount} IDU</b></div>
+        <div class="layer-row"><span>Refnet Y-Branches</span><b>${s.refnets} Nos.</b></div>
+      </div>
+      <div style="padding:12px;border-radius:10px;background:#0f172a;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <div style="font-size:12px;font-weight:700;">VRF Diversity Ratio (IDU / ODU)</div>
+          <div style="font-size:10px;color:var(--text-muted);">Recommended engineering range: 80% – 130%</div>
+        </div>
+        <span class="badge ${s.cls}" style="font-size:13px;padding:5px 12px;">${s.ratio.toFixed(1)}% · ${s.status}</span>
+      </div>
+    `;
+    document.getElementById('modalVrf').classList.add('show');
+  });
+
+  function openBoqModal() {
+    const boq = buildBoqData();
+    document.getElementById('boqModalBody').innerHTML = `
+      <div class="cat-title">Equipment Schedule</div>
+      <table class="boq-table">
+        <thead><tr><th>Item</th><th>Spec</th><th>Qty</th><th>Tags</th></tr></thead>
+        <tbody>
+          ${boq.equipment.length ? boq.equipment.map(e => `
+            <tr><td>${e.name}</td><td>${e.spec}</td><td><b>${e.qty}</b></td><td>${e.tags.join(', ')}</td></tr>
+          `).join('') : '<tr><td colspan="4">No equipment placed yet.</td></tr>'}
+        </tbody>
+      </table>
+      <div class="cat-title">Piping, Ducting &amp; Cabling Running Lengths</div>
+      <table class="boq-table">
+        <thead><tr><th>Service</th><th>Size</th><th>Runs</th><th>Total Length</th></tr></thead>
+        <tbody>
+          ${boq.routes.length ? boq.routes.map(r => `
+            <tr><td>${r.name}</td><td>${r.size}</td><td>${r.count}</td><td><b>${fmtLen(r.lenPx)}</b></td></tr>
+          `).join('') : '<tr><td colspan="4">No routes drawn yet.</td></tr>'}
+        </tbody>
+      </table>
+    `;
+    document.getElementById('modalBoq').classList.add('show');
+  }
+  document.getElementById('btnBoq').addEventListener('click', openBoqModal);
+
+  document.getElementById('btnExportCsv').addEventListener('click', () => {
+    const boq = buildBoqData();
+    const lines = ['Category,Item,Spec/Size,Quantity/Length,Tags'];
+    boq.equipment.forEach(e => lines.push(`Equipment,"${e.name}","${e.spec}",${e.qty},"${e.tags.join(' ')}"`));
+    boq.routes.forEach(r => lines.push(`Routing,"${r.name}","${r.size}","${fmtLen(r.lenPx)}","${r.count} runs"`));
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${state.meta.dwgNo || 'Maxcool'}-BOQ.csv`;
+    a.click();
+    toast('BOQ exported as CSV');
+  });
+
+  document.getElementById('fileFloorPlan').addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const sc = Math.min(1, 1000 / Math.max(img.width, img.height));
+        state.floorPlan.img = img;
+        state.floorPlan.width = img.width * sc;
+        state.floorPlan.height = img.height * sc;
+        document.getElementById('fpQuickBar').classList.remove('hidden');
+        refreshPanels();
+        render();
+        toast('Floor plan loaded — use Calibrate to set exact scale');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(f);
+    e.target.value = '';
+  });
+  document.getElementById('fpOpacityRange').addEventListener('input', (e) => {
+    state.floorPlan.opacity = parseInt(e.target.value, 10) / 100;
+    render();
+  });
+  document.getElementById('btnFpCalibQuick').addEventListener('click', startCalibrateMode);
+
+  document.getElementById('btnApplyCalib').addEventListener('click', () => {
+    let realVal = parseFloat(document.getElementById('calibRealInput').value) || 1;
+    if (state.units === 'imperial') realVal = realVal / 3.28084;
+    if (state._lastCalibPx > 5 && realVal > 0) {
+      state.pxPerMeter = state._lastCalibPx / realVal;
+      toast(`Calibrated: ${state.pxPerMeter.toFixed(1)} px/m`);
+    }
+    document.getElementById('modalCalib').classList.remove('show');
+    cancelToolMode();
+    refreshPanels();
+    render();
+  });
+
+  document.getElementById('btnExportModal').addEventListener('click', () => {
+    document.getElementById('tbProject').value = state.meta.project;
+    document.getElementById('tbClient').value = state.meta.client;
+    document.getElementById('tbFloor').value = state.meta.floor;
+    document.getElementById('tbDwgNo').value = state.meta.dwgNo;
+    document.getElementById('tbRev').value = state.meta.rev;
+    document.getElementById('tbDrawn').value = state.meta.drawnBy;
+    document.getElementById('tbChecked').value = state.meta.checkedBy;
+    document.getElementById('modalExport').classList.add('show');
+  });
+
+  function readMetaFromModal() {
+    state.meta.project = document.getElementById('tbProject').value;
+    state.meta.client = document.getElementById('tbClient').value;
+    state.meta.floor = document.getElementById('tbFloor').value;
+    state.meta.dwgNo = document.getElementById('tbDwgNo').value;
+    state.meta.rev = document.getElementById('tbRev').value;
+    state.meta.drawnBy = document.getElementById('tbDrawn').value;
+    state.meta.checkedBy = document.getElementById('tbChecked').value;
+    updateVrfStats();
+    persistLocal();
+  }
+
+  document.getElementById('btnExportPng').addEventListener('click', () => {
+    readMetaFromModal();
+    const outW = 1920, outH = 1280;
+    const off = document.createElement('canvas');
+    off.width = outW; off.height = outH;
+    const oc = off.getContext('2d');
+    const light = document.getElementById('expLight').checked;
+
+    render(oc, {
+      width: outW, height: outH,
+      zoom: state.camera.zoom * 1.45,
+      camX: state.camera.x, camY: state.camera.y,
+      dark: !light,
+      showGrid: document.getElementById('expGrid').checked,
+      showSel: false
+    });
+
+    const ink = light ? '#0f172a' : '#f8fafc';
+    const panelBg = light ? 'rgba(255,255,255,0.95)' : 'rgba(15,23,42,0.94)';
+
+    if (document.getElementById('expBorder').checked) {
+      oc.strokeStyle = ink; oc.lineWidth = 3;
+      oc.strokeRect(20, 20, outW - 40, outH - 40);
+      const bw = 540, bh = 150, bx = outW - bw - 20, by = outH - bh - 20;
+      oc.fillStyle = panelBg; oc.fillRect(bx, by, bw, bh);
+      oc.strokeRect(bx, by, bw, bh);
+      oc.fillStyle = ink;
+      oc.font = '700 18px sans-serif';
+      oc.fillText(state.meta.project, bx + 16, by + 30);
+      oc.font = '600 13px sans-serif';
+      oc.fillText(`Client: ${state.meta.client}   |   Area: ${state.meta.floor}`, bx + 16, by + 58);
+      oc.fillText(`Dwg No: ${state.meta.dwgNo}   |   Rev: ${state.meta.rev}   |   Date: ${new Date().toLocaleDateString()}`, bx + 16, by + 84);
+      oc.fillText(`Drawn: ${state.meta.drawnBy}   |   Checked: ${state.meta.checkedBy}`, bx + 16, by + 110);
+      oc.fillText(`Scale: ${state.pxPerMeter.toFixed(0)} px/m (${state.units.toUpperCase()}) · Maxcool Design App`, bx + 16, by + 134);
+    }
+
+    if (document.getElementById('expLegend').checked) {
+      const s = calcVrfStats();
+      const lx = 36, ly = outH - 165, lw = 480, lh = 130;
+      oc.fillStyle = panelBg; oc.fillRect(lx, ly, lw, lh);
+      oc.strokeStyle = ink; oc.lineWidth = 2; oc.strokeRect(lx, ly, lw, lh);
+      oc.fillStyle = ink; oc.font = '700 14px sans-serif';
+      oc.fillText('VRF & MEP SYSTEM SUMMARY', lx + 14, ly + 24);
+      oc.font = '600 12px sans-serif';
+      oc.fillText(`ODU: ${s.oduHp.toFixed(1)} HP  |  IDU: ${s.iduHp.toFixed(1)} HP (${s.iduTr.toFixed(1)} TR)  |  Diversity: ${s.ratio.toFixed(0)}%`, lx + 14, ly + 50);
+      oc.fillText(`Airflow: ${Math.round(s.totalCfm)} CFM  |  Refnets: ${s.refnets}`, lx + 14, ly + 72);
+      oc.fillStyle = '#f97316'; oc.fillText('■ Ref. Piping', lx + 14, ly + 104);
+      oc.fillStyle = '#0ea5e9'; oc.fillText('■ Supply Duct', lx + 115, ly + 104);
+      oc.fillStyle = '#06b6d4'; oc.fillText('■ Drain', lx + 225, ly + 104);
+      oc.fillStyle = '#a855f7'; oc.fillText('■ Controls/Elec', lx + 300, ly + 104);
+    }
+
+    const a = document.createElement('a');
+    a.download = `${state.meta.dwgNo || 'Maxcool-Plan'}.png`;
+    a.href = off.toDataURL('image/png');
+    a.click();
+    document.getElementById('modalExport').classList.remove('show');
+    toast('High-Res CAD Sheet exported');
+  });
+
+  document.getElementById('btnPrintPdf').addEventListener('click', () => {
+    document.getElementById('modalExport').classList.remove('show');
+    const prev = state.darkTheme;
+    state.darkTheme = false;
+    render();
+    setTimeout(() => {
+      window.print();
+      state.darkTheme = prev;
+      render();
+    }, 150);
+  });
+
+  document.getElementById('btnSaveJson').addEventListener('click', () => {
+    readMetaFromModal();
+    const data = JSON.stringify({ version: 2, meta: state.meta, pxPerMeter: state.pxPerMeter, units: state.units, layers: state.layers, elements: state.elements, routes: state.routes }, null, 2);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+    a.download = `${state.meta.dwgNo || 'maxcool-project'}.json`;
+    a.click();
+    toast('Project saved as JSON');
+  });
+
+  document.getElementById('btnLoadJson').addEventListener('click', () => document.getElementById('fileJson').click());
+  document.getElementById('fileJson').addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const d = JSON.parse(ev.target.result);
+        state.elements = d.elements || [];
+        state.routes = d.routes || [];
+        if (d.layers) state.layers = d.layers;
+        if (d.meta) state.meta = Object.assign(state.meta, d.meta);
+        if (d.pxPerMeter) state.pxPerMeter = d.pxPerMeter;
+        state.selected = null;
+        saveHistory();
+        syncInspector();
+        refreshPanels();
+        render();
+        document.getElementById('modalExport').classList.remove('show');
+        toast('Project loaded');
+      } catch { toast('Invalid JSON file'); }
+    };
+    reader.readAsText(f);
+    e.target.value = '';
+  });
+
+  document.getElementById('btnClearAllAsk').addEventListener('click', () => {
+    document.getElementById('modalExport').classList.remove('show');
+    document.getElementById('modalClear').classList.add('show');
+  });
+  document.getElementById('btnConfirmClear').addEventListener('click', () => {
+    state.elements = [];
+    state.routes = [];
+    state.selected = null;
+    saveHistory(); syncInspector(); render();
+    document.getElementById('modalClear').classList.remove('show');
+    toast('Drawing cleared');
+  });
+
+  // =========================================================================
+  // 14. SAMPLE PROFESSIONAL VRF OFFICE PROJECT
+  // =========================================================================
+  function loadSampleVrfProject() {
+    state.elements = [
+      { id: uid('el'), type: 'arch_wall', name: 'Wall Segment', tag: 'W-01', layer: 'arch', x: 0, y: -180, w: 560, h: 10, angle: 0, flipH: false, flipV: false, locked: false, color: '#64748b', hp: 0, tr: 0, cfm: 0, spec: '200mm Wall', elev: '0m' },
+      { id: uid('el'), type: 'arch_wall', name: 'Wall Segment', tag: 'W-02', layer: 'arch', x: 0, y: 180, w: 560, h: 10, angle: 0, flipH: false, flipV: false, locked: false, color: '#64748b', hp: 0, tr: 0, cfm: 0, spec: '200mm Wall', elev: '0m' },
+      { id: uid('el'), type: 'arch_wall', name: 'Wall Segment', tag: 'W-03', layer: 'arch', x: -280, y: 0, w: 360, h: 10, angle: 90, flipH: false, flipV: false, locked: false, color: '#64748b', hp: 0, tr: 0, cfm: 0, spec: '200mm Wall', elev: '0m' },
+      { id: uid('el'), type: 'arch_wall', name: 'Wall Segment', tag: 'W-04', layer: 'arch', x: 280, y: 0, w: 360, h: 10, angle: 90, flipH: false, flipV: false, locked: false, color: '#64748b', hp: 0, tr: 0, cfm: 0, spec: '200mm Wall', elev: '0m' },
+      { id: uid('el'), type: 'mep_shaft', name: 'MEP Riser / Shaft', tag: 'SHF-01', layer: 'arch', x: -230, y: -135, w: 68, h: 48, angle: 0, flipH: false, flipV: false, locked: false, color: '#94a3b8', hp: 0, tr: 0, cfm: 0, spec: 'HVAC Shaft', elev: 'All' },
+      { id: uid('el'), type: 'vrf_odu_master', name: 'VRF ODU Master', tag: 'ODU-01', layer: 'vrf', x: -360, y: -120, w: 96, h: 64, angle: 0, flipH: false, flipV: false, locked: false, color: '#0284c7', hp: 14, tr: 11.2, cfm: 0, spec: '14 HP VRF', elev: 'Terrace' },
+      { id: uid('el'), type: 'vrf_refnet', name: 'Refnet Y-Branch', tag: 'REF-01', layer: 'refpipe', x: -100, y: -80, w: 46, h: 36, angle: 0, flipH: false, flipV: false, locked: false, color: '#f97316', hp: 0, tr: 0, cfm: 0, spec: 'KHRQ22M20T', elev: '3.0m' },
+      { id: uid('el'), type: 'vrf_refnet', name: 'Refnet Y-Branch', tag: 'REF-02', layer: 'refpipe', x: 60, y: -80, w: 46, h: 36, angle: 0, flipH: false, flipV: false, locked: false, color: '#f97316', hp: 0, tr: 0, cfm: 0, spec: 'KHRQ22M20T', elev: '3.0m' },
+      { id: uid('el'), type: 'vrf_cassette4', name: '4-Way Cassette', tag: 'IDU-01', layer: 'vrf', x: -100, y: 60, w: 68, h: 68, angle: 0, flipH: false, flipV: false, locked: false, color: '#0ea5e9', hp: 3.5, tr: 2.8, cfm: 1050, spec: '3.5 HP / 2.8 TR', elev: '2.8m' },
+      { id: uid('el'), type: 'vrf_cassette4', name: '4-Way Cassette', tag: 'IDU-02', layer: 'vrf', x: 60, y: 60, w: 68, h: 68, angle: 0, flipH: false, flipV: false, locked: false, color: '#0ea5e9', hp: 3.5, tr: 2.8, cfm: 1050, spec: '3.5 HP / 2.8 TR', elev: '2.8m' },
+      { id: uid('el'), type: 'vrf_ducted', name: 'Concealed Ducted', tag: 'IDU-03', layer: 'vrf', x: 180, y: -80, w: 92, h: 52, angle: 0, flipH: false, flipV: false, locked: false, color: '#0284c7', hp: 4.5, tr: 3.6, cfm: 1450, spec: '4.5 HP Ducted', elev: '3.0m' },
+      { id: uid('el'), type: 'vrf_wall', name: 'Wall-Mounted IDU', tag: 'IDU-04', layer: 'vrf', x: 220, y: 150, w: 72, h: 24, angle: 180, flipH: false, flipV: false, locked: false, color: '#38bdf8', hp: 2.0, tr: 1.6, cfm: 580, spec: '2.0 HP Server', elev: '2.4m' },
+      { id: uid('el'), type: 'diffuser_4w', name: 'Supply Diffuser', tag: 'SD-01', layer: 'duct', x: 200, y: 40, w: 46, h: 46, angle: 0, flipH: false, flipV: false, locked: false, color: '#38bdf8', hp: 0, tr: 0, cfm: 450, spec: '600x600 4W', elev: '2.8m' },
+      { id: uid('el'), type: 'fire_damper', name: 'Fire / Smoke Damper', tag: 'FD-01', layer: 'fire', x: 200, y: -15, w: 44, h: 30, angle: 90, flipH: false, flipV: false, locked: false, color: '#ef4444', hp: 0, tr: 0, cfm: 0, spec: '2Hr FD', elev: '3.0m' },
+      { id: uid('el'), type: 'mep_db', name: 'HVAC DB / Panel', tag: 'DB-01', layer: 'elec', x: -240, y: 120, w: 56, h: 32, angle: 0, flipH: false, flipV: false, locked: false, color: '#a855f7', hp: 0, tr: 0, cfm: 0, spec: '3-Ph 63A DB', elev: '1.5m' },
+      { id: uid('el'), type: 'mep_isolator', name: 'Isolator Switch', tag: 'ISO-01', layer: 'elec', x: -360, y: -55, w: 30, h: 30, angle: 0, flipH: false, flipV: false, locked: false, color: '#c084fc', hp: 0, tr: 0, cfm: 0, spec: '40A IP65', elev: '1.5m' },
+      { id: uid('el'), type: 'mep_remote', name: 'Wired Remote / T-Stat', tag: 'RC-01', layer: 'elec', x: -255, y: 40, w: 28, h: 28, angle: 0, flipH: false, flipV: false, locked: false, color: '#2dd4bf', hp: 0, tr: 0, cfm: 0, spec: 'Zone 1', elev: '1.4m' },
+      { id: uid('el'), type: 'annot_north', name: 'North Arrow', tag: 'N', layer: 'annot', x: 350, y: -140, w: 40, h: 50, angle: 0, flipH: false, flipV: false, locked: false, color: '#f8fafc', hp: 0, tr: 0, cfm: 0, spec: 'NORTH', elev: '' }
+    ];
+
+    state.routes = [
+      { id: uid('rt'), type: 'ref_2pipe', name: 'Refrigerant 2-Pipe (HP)', layer: 'refpipe', color: '#f97316', width: 4, style: 'double', size: 'Ø12.7 / Ø28.6 mm (1/2" & 1-1/8")', cfm: 0, slope: '', points: [{ x: -312, y: -120 }, { x: -230, y: -120 }, { x: -230, y: -80 }, { x: -100, y: -80 }, { x: 60, y: -80 }, { x: 134, y: -80 }] },
+      { id: uid('rt'), type: 'ref_2pipe', name: 'Refrigerant 2-Pipe (HP)', layer: 'refpipe', color: '#f97316', width: 4, style: 'double', size: 'Ø9.5 / Ø15.9 mm (3/8" & 5/8")', cfm: 0, slope: '', points: [{ x: -100, y: -80 }, { x: -100, y: 26 }] },
+      { id: uid('rt'), type: 'ref_2pipe', name: 'Refrigerant 2-Pipe (HP)', layer: 'refpipe', color: '#f97316', width: 4, style: 'double', size: 'Ø9.5 / Ø15.9 mm (3/8" & 5/8")', cfm: 0, slope: '', points: [{ x: 60, y: -80 }, { x: 60, y: 26 }] },
+      { id: uid('rt'), type: 'condensate', name: 'Condensate Drain Pipe', layer: 'drain', color: '#06b6d4', width: 3, style: 'dashed', size: 'Ø25mm UPVC', cfm: 0, slope: '1:100', points: [{ x: 60, y: 94 }, { x: 60, y: 140 }, { x: -100, y: 140 }, { x: -230, y: 140 }, { x: -230, y: -110 }] },
+      { id: uid('rt'), type: 'duct_sa', name: 'Supply Air Duct (SA)', layer: 'duct', color: '#0ea5e9', width: 16, style: 'duct', size: '400×250 mm', cfm: 1450, slope: '', points: [{ x: 200, y: -54 }, { x: 200, y: 18 }] },
+      { id: uid('rt'), type: 'vrf_comm', name: 'VRF Control / Comm Cable', layer: 'elec', color: '#a855f7', width: 2.5, style: 'dotted', size: '2C×1.25mm² Shld', cfm: 0, slope: '', points: [{ x: -312, y: -105 }, { x: -100, y: 60 }, { x: 60, y: 60 }, { x: 180, y: -80 }] },
+      { id: uid('rt'), type: 'dimension', name: 'Linear Dimension Tool', layer: 'annot', color: '#facc15', width: 1.5, style: 'dim', size: '', cfm: 0, slope: '', points: [{ x: -280, y: -210 }, { x: 280, y: -210 }] }
+    ];
+
+    state.selected = null;
+    state.camera = { x: 0, y: 0, zoom: 1 };
+    saveHistory();
+    syncInspector();
+    refreshPanels();
+    render();
+    toast('Loaded Sample VRF Office Project');
+  }
+
+  document.getElementById('btnSample').addEventListener('click', loadSampleVrfProject);
+
+  // =========================================================================
+  // 15. INIT
+  // =========================================================================
+  refreshPanels();
+  if (!loadLocal()) {
+    loadSampleVrfProject();
+  } else {
+    saveHistory();
+    updateVrfStats();
+  }
+  resizeCanvas();
+})();
+</script>
+</body>
+</html>
+```
